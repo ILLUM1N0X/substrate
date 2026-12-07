@@ -469,6 +469,64 @@ func (GoldenSnapshotMode) EnumDescriptor() ([]byte, []int) {
 	return file_api_ateapi_v1_ateapi_proto_rawDescGZIP(), []int{7}
 }
 
+// CsiDriverVolumeGroupPolicy says whether atelet sets the group of a CSI
+// driver's volumes for non-root containers.
+type CsiDriverVolumeGroupPolicy int32
+
+const (
+	CsiDriverVolumeGroupPolicy_CSI_DRIVER_VOLUME_GROUP_POLICY_UNSPECIFIED CsiDriverVolumeGroupPolicy = 0
+	// atelet passes the group to the driver as `volume_mount_group` if the
+	// driver supports `VOLUME_MOUNT_GROUP`, and otherwise sets it on the
+	// volume's top directory. A volume whose group can't be set fails the
+	// resume.
+	CsiDriverVolumeGroupPolicy_CSI_DRIVER_VOLUME_GROUP_POLICY_SET CsiDriverVolumeGroupPolicy = 1
+	// atelet leaves the group to the driver, for drivers whose filesystems
+	// refuse `chgrp`. Non-root containers of one actor may then have
+	// different primary groups.
+	CsiDriverVolumeGroupPolicy_CSI_DRIVER_VOLUME_GROUP_POLICY_NONE CsiDriverVolumeGroupPolicy = 2 // Keep this in sync with CsiDriver.volume_group_policy's maximum.
+)
+
+// Enum value maps for CsiDriverVolumeGroupPolicy.
+var (
+	CsiDriverVolumeGroupPolicy_name = map[int32]string{
+		0: "CSI_DRIVER_VOLUME_GROUP_POLICY_UNSPECIFIED",
+		1: "CSI_DRIVER_VOLUME_GROUP_POLICY_SET",
+		2: "CSI_DRIVER_VOLUME_GROUP_POLICY_NONE",
+	}
+	CsiDriverVolumeGroupPolicy_value = map[string]int32{
+		"CSI_DRIVER_VOLUME_GROUP_POLICY_UNSPECIFIED": 0,
+		"CSI_DRIVER_VOLUME_GROUP_POLICY_SET":         1,
+		"CSI_DRIVER_VOLUME_GROUP_POLICY_NONE":        2,
+	}
+)
+
+func (x CsiDriverVolumeGroupPolicy) Enum() *CsiDriverVolumeGroupPolicy {
+	p := new(CsiDriverVolumeGroupPolicy)
+	*p = x
+	return p
+}
+
+func (x CsiDriverVolumeGroupPolicy) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CsiDriverVolumeGroupPolicy) Descriptor() protoreflect.EnumDescriptor {
+	return file_api_ateapi_v1_ateapi_proto_enumTypes[8].Descriptor()
+}
+
+func (CsiDriverVolumeGroupPolicy) Type() protoreflect.EnumType {
+	return &file_api_ateapi_v1_ateapi_proto_enumTypes[8]
+}
+
+func (x CsiDriverVolumeGroupPolicy) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CsiDriverVolumeGroupPolicy.Descriptor instead.
+func (CsiDriverVolumeGroupPolicy) EnumDescriptor() ([]byte, []int) {
+	return file_api_ateapi_v1_ateapi_proto_rawDescGZIP(), []int{8}
+}
+
 // ActorMetadataField selects one identity field of the actor.
 type ActorMetadataField int32
 
@@ -506,11 +564,11 @@ func (x ActorMetadataField) String() string {
 }
 
 func (ActorMetadataField) Descriptor() protoreflect.EnumDescriptor {
-	return file_api_ateapi_v1_ateapi_proto_enumTypes[8].Descriptor()
+	return file_api_ateapi_v1_ateapi_proto_enumTypes[9].Descriptor()
 }
 
 func (ActorMetadataField) Type() protoreflect.EnumType {
-	return &file_api_ateapi_v1_ateapi_proto_enumTypes[8]
+	return &file_api_ateapi_v1_ateapi_proto_enumTypes[9]
 }
 
 func (x ActorMetadataField) Number() protoreflect.EnumNumber {
@@ -519,7 +577,7 @@ func (x ActorMetadataField) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ActorMetadataField.Descriptor instead.
 func (ActorMetadataField) EnumDescriptor() ([]byte, []int) {
-	return file_api_ateapi_v1_ateapi_proto_rawDescGZIP(), []int{8}
+	return file_api_ateapi_v1_ateapi_proto_rawDescGZIP(), []int{9}
 }
 
 // DurabilityMode selects when a suspend is acknowledged relative to its
@@ -563,11 +621,11 @@ func (x DurabilityMode) String() string {
 }
 
 func (DurabilityMode) Descriptor() protoreflect.EnumDescriptor {
-	return file_api_ateapi_v1_ateapi_proto_enumTypes[9].Descriptor()
+	return file_api_ateapi_v1_ateapi_proto_enumTypes[10].Descriptor()
 }
 
 func (DurabilityMode) Type() protoreflect.EnumType {
-	return &file_api_ateapi_v1_ateapi_proto_enumTypes[9]
+	return &file_api_ateapi_v1_ateapi_proto_enumTypes[10]
 }
 
 func (x DurabilityMode) Number() protoreflect.EnumNumber {
@@ -576,7 +634,7 @@ func (x DurabilityMode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DurabilityMode.Descriptor instead.
 func (DurabilityMode) EnumDescriptor() ([]byte, []int) {
-	return file_api_ateapi_v1_ateapi_proto_rawDescGZIP(), []int{9}
+	return file_api_ateapi_v1_ateapi_proto_rawDescGZIP(), []int{10}
 }
 
 type WorkerState int32
@@ -620,11 +678,11 @@ func (x WorkerState) String() string {
 }
 
 func (WorkerState) Descriptor() protoreflect.EnumDescriptor {
-	return file_api_ateapi_v1_ateapi_proto_enumTypes[10].Descriptor()
+	return file_api_ateapi_v1_ateapi_proto_enumTypes[11].Descriptor()
 }
 
 func (WorkerState) Type() protoreflect.EnumType {
-	return &file_api_ateapi_v1_ateapi_proto_enumTypes[10]
+	return &file_api_ateapi_v1_ateapi_proto_enumTypes[11]
 }
 
 func (x WorkerState) Number() protoreflect.EnumNumber {
@@ -633,7 +691,7 @@ func (x WorkerState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use WorkerState.Descriptor instead.
 func (WorkerState) EnumDescriptor() ([]byte, []int) {
-	return file_api_ateapi_v1_ateapi_proto_rawDescGZIP(), []int{10}
+	return file_api_ateapi_v1_ateapi_proto_rawDescGZIP(), []int{11}
 }
 
 // Scope is whether a top-level resource belongs to an atespace.
@@ -673,11 +731,11 @@ func (x Scope) String() string {
 }
 
 func (Scope) Descriptor() protoreflect.EnumDescriptor {
-	return file_api_ateapi_v1_ateapi_proto_enumTypes[11].Descriptor()
+	return file_api_ateapi_v1_ateapi_proto_enumTypes[12].Descriptor()
 }
 
 func (Scope) Type() protoreflect.EnumType {
-	return &file_api_ateapi_v1_ateapi_proto_enumTypes[11]
+	return &file_api_ateapi_v1_ateapi_proto_enumTypes[12]
 }
 
 func (x Scope) Number() protoreflect.EnumNumber {
@@ -686,7 +744,7 @@ func (x Scope) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Scope.Descriptor instead.
 func (Scope) EnumDescriptor() ([]byte, []int) {
-	return file_api_ateapi_v1_ateapi_proto_rawDescGZIP(), []int{11}
+	return file_api_ateapi_v1_ateapi_proto_rawDescGZIP(), []int{12}
 }
 
 // ObjectSnapshot addresses a snapshot held in object storage.
@@ -5061,9 +5119,17 @@ type CsiDriver struct {
 	// Omit to connect in plaintext.
 	//
 	// +k8s:optional
-	Tls           *CsiDriverTlsConfig `protobuf:"bytes,4,opt,name=tls,proto3" json:"tls,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Tls *CsiDriverTlsConfig `protobuf:"bytes,4,opt,name=tls,proto3" json:"tls,omitempty"`
+	// volume_group_policy says whether atelet gives the driver's volumes the
+	// primary group of the non-root containers that mount them. Defaults to
+	// `CSI_DRIVER_VOLUME_GROUP_POLICY_SET` when unset.
+	//
+	// +k8s:required
+	// +k8s:minimum=1
+	// +k8s:maximum=2 # keep this in sync with the CsiDriverVolumeGroupPolicy enum
+	VolumeGroupPolicy CsiDriverVolumeGroupPolicy `protobuf:"varint,5,opt,name=volume_group_policy,json=volumeGroupPolicy,proto3,enum=substrate.ateapi.v1.CsiDriverVolumeGroupPolicy" json:"volume_group_policy,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *CsiDriver) Reset() {
@@ -5122,6 +5188,13 @@ func (x *CsiDriver) GetTls() *CsiDriverTlsConfig {
 		return x.Tls
 	}
 	return nil
+}
+
+func (x *CsiDriver) GetVolumeGroupPolicy() CsiDriverVolumeGroupPolicy {
+	if x != nil {
+		return x.VolumeGroupPolicy
+	}
+	return CsiDriverVolumeGroupPolicy_CSI_DRIVER_VOLUME_GROUP_POLICY_UNSPECIFIED
 }
 
 // CsiDriverEndpoint identifies the network address of a CSI Controller service.
@@ -12750,13 +12823,14 @@ const file_api_ateapi_v1_ateapi_proto_rawDesc = "" +
 	"\rmount_options\x18\x03 \x03(\tR\fmountOptions\x1a=\n" +
 	"\x0fParametersEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x97\x02\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xf8\x02\n" +
 	"\tCsiDriver\x12A\n" +
 	"\bmetadata\x18\x01 \x01(\v2%.substrate.ateapi.v1.ResourceMetadataR\bmetadata\x12\x1f\n" +
 	"\vdriver_name\x18\x02 \x01(\tR\n" +
 	"driverName\x12W\n" +
 	"\x13controller_endpoint\x18\x03 \x01(\v2&.substrate.ateapi.v1.CsiDriverEndpointR\x12controllerEndpoint\x129\n" +
-	"\x03tls\x18\x04 \x01(\v2'.substrate.ateapi.v1.CsiDriverTlsConfigR\x03tls:\x12\x82\xb5\x18\x0e\x18\x02\"\n" +
+	"\x03tls\x18\x04 \x01(\v2'.substrate.ateapi.v1.CsiDriverTlsConfigR\x03tls\x12_\n" +
+	"\x13volume_group_policy\x18\x05 \x01(\x0e2/.substrate.ateapi.v1.CsiDriverVolumeGroupPolicyR\x11volumeGroupPolicy:\x12\x82\xb5\x18\x0e\x18\x02\"\n" +
 	"CsiDrivers\";\n" +
 	"\x11CsiDriverEndpoint\x12\x12\n" +
 	"\x04host\x18\x01 \x01(\tR\x04host\x12\x12\n" +
@@ -13171,7 +13245,11 @@ const file_api_ateapi_v1_ateapi_proto_rawDesc = "" +
 	"\x12GoldenSnapshotMode\x12$\n" +
 	" GOLDEN_SNAPSHOT_MODE_UNSPECIFIED\x10\x00\x12 \n" +
 	"\x1cGOLDEN_SNAPSHOT_MODE_ENABLED\x10\x01\x12!\n" +
-	"\x1dGOLDEN_SNAPSHOT_MODE_DISABLED\x10\x02*\x9a\x01\n" +
+	"\x1dGOLDEN_SNAPSHOT_MODE_DISABLED\x10\x02*\x9d\x01\n" +
+	"\x1aCsiDriverVolumeGroupPolicy\x12.\n" +
+	"*CSI_DRIVER_VOLUME_GROUP_POLICY_UNSPECIFIED\x10\x00\x12&\n" +
+	"\"CSI_DRIVER_VOLUME_GROUP_POLICY_SET\x10\x01\x12'\n" +
+	"#CSI_DRIVER_VOLUME_GROUP_POLICY_NONE\x10\x02*\x9a\x01\n" +
 	"\x12ActorMetadataField\x12$\n" +
 	" ACTOR_METADATA_FIELD_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19ACTOR_METADATA_FIELD_NAME\x10\x01\x12!\n" +
@@ -13333,7 +13411,7 @@ func file_api_ateapi_v1_ateapi_proto_rawDescGZIP() []byte {
 	return file_api_ateapi_v1_ateapi_proto_rawDescData
 }
 
-var file_api_ateapi_v1_ateapi_proto_enumTypes = make([]protoimpl.EnumInfo, 12)
+var file_api_ateapi_v1_ateapi_proto_enumTypes = make([]protoimpl.EnumInfo, 13)
 var file_api_ateapi_v1_ateapi_proto_msgTypes = make([]protoimpl.MessageInfo, 179)
 var file_api_ateapi_v1_ateapi_proto_goTypes = []any{
 	(SnapshotOwner)(0),                          // 0: substrate.ateapi.v1.SnapshotOwner
@@ -13344,564 +13422,566 @@ var file_api_ateapi_v1_ateapi_proto_goTypes = []any{
 	(ActorState)(0),                             // 5: substrate.ateapi.v1.ActorState
 	(ExternalVolumeManagementMode)(0),           // 6: substrate.ateapi.v1.ExternalVolumeManagementMode
 	(GoldenSnapshotMode)(0),                     // 7: substrate.ateapi.v1.GoldenSnapshotMode
-	(ActorMetadataField)(0),                     // 8: substrate.ateapi.v1.ActorMetadataField
-	(DurabilityMode)(0),                         // 9: substrate.ateapi.v1.DurabilityMode
-	(WorkerState)(0),                            // 10: substrate.ateapi.v1.WorkerState
-	(Scope)(0),                                  // 11: substrate.ateapi.v1.Scope
-	(*ObjectSnapshot)(nil),                      // 12: substrate.ateapi.v1.ObjectSnapshot
-	(*SnapshotStorage)(nil),                     // 13: substrate.ateapi.v1.SnapshotStorage
-	(*Snapshot)(nil),                            // 14: substrate.ateapi.v1.Snapshot
-	(*Selector)(nil),                            // 15: substrate.ateapi.v1.Selector
-	(*ResourceMetadata)(nil),                    // 16: substrate.ateapi.v1.ResourceMetadata
-	(*ActorExternalVolume)(nil),                 // 17: substrate.ateapi.v1.ActorExternalVolume
-	(*Actor)(nil),                               // 18: substrate.ateapi.v1.Actor
-	(*EgressPolicy)(nil),                        // 19: substrate.ateapi.v1.EgressPolicy
-	(*EgressPolicyTemplate)(nil),                // 20: substrate.ateapi.v1.EgressPolicyTemplate
-	(*EgressRule)(nil),                          // 21: substrate.ateapi.v1.EgressRule
-	(*HttpRule)(nil),                            // 22: substrate.ateapi.v1.HttpRule
-	(*HttpsRule)(nil),                           // 23: substrate.ateapi.v1.HttpsRule
-	(*HttpsUpstreamTlsEffects)(nil),             // 24: substrate.ateapi.v1.HttpsUpstreamTlsEffects
-	(*ClientCertificateSource)(nil),             // 25: substrate.ateapi.v1.ClientCertificateSource
-	(*ClientCertificateProviderBundle)(nil),     // 26: substrate.ateapi.v1.ClientCertificateProviderBundle
-	(*ActorClientCertificateSource)(nil),        // 27: substrate.ateapi.v1.ActorClientCertificateSource
-	(*TlsPassthroughRule)(nil),                  // 28: substrate.ateapi.v1.TlsPassthroughRule
-	(*Ports)(nil),                               // 29: substrate.ateapi.v1.Ports
-	(*AllPorts)(nil),                            // 30: substrate.ateapi.v1.AllPorts
-	(*HttpRuleEffects)(nil),                     // 31: substrate.ateapi.v1.HttpRuleEffects
-	(*CredentialHeader)(nil),                    // 32: substrate.ateapi.v1.CredentialHeader
-	(*TokenExchangeSource)(nil),                 // 33: substrate.ateapi.v1.TokenExchangeSource
-	(*FormEntry)(nil),                           // 34: substrate.ateapi.v1.FormEntry
-	(*ActorJwtSource)(nil),                      // 35: substrate.ateapi.v1.ActorJwtSource
-	(*ActorStatus)(nil),                         // 36: substrate.ateapi.v1.ActorStatus
-	(*ActorCrash)(nil),                          // 37: substrate.ateapi.v1.ActorCrash
-	(*WorkerAssignment)(nil),                    // 38: substrate.ateapi.v1.WorkerAssignment
-	(*TagStatus)(nil),                           // 39: substrate.ateapi.v1.TagStatus
-	(*Tag)(nil),                                 // 40: substrate.ateapi.v1.Tag
-	(*ExternalVolume)(nil),                      // 41: substrate.ateapi.v1.ExternalVolume
-	(*ExternalVolumeStatus)(nil),                // 42: substrate.ateapi.v1.ExternalVolumeStatus
-	(*CsiVolumeStatus)(nil),                     // 43: substrate.ateapi.v1.CsiVolumeStatus
-	(*Atespace)(nil),                            // 44: substrate.ateapi.v1.Atespace
-	(*ObjectRef)(nil),                           // 45: substrate.ateapi.v1.ObjectRef
-	(*ActorTemplate)(nil),                       // 46: substrate.ateapi.v1.ActorTemplate
-	(*ResourceRequirements)(nil),                // 47: substrate.ateapi.v1.ResourceRequirements
-	(*Resources)(nil),                           // 48: substrate.ateapi.v1.Resources
-	(*GoldenSnapshotStatus)(nil),                // 49: substrate.ateapi.v1.GoldenSnapshotStatus
-	(*ActorTemplateStatus)(nil),                 // 50: substrate.ateapi.v1.ActorTemplateStatus
-	(*SnapshotConfig)(nil),                      // 51: substrate.ateapi.v1.SnapshotConfig
-	(*GoldenSnapshotConfig)(nil),                // 52: substrate.ateapi.v1.GoldenSnapshotConfig
-	(*Container)(nil),                           // 53: substrate.ateapi.v1.Container
-	(*SecurityContext)(nil),                     // 54: substrate.ateapi.v1.SecurityContext
-	(*Capabilities)(nil),                        // 55: substrate.ateapi.v1.Capabilities
-	(*EnvVar)(nil),                              // 56: substrate.ateapi.v1.EnvVar
-	(*WakeupProbe)(nil),                         // 57: substrate.ateapi.v1.WakeupProbe
-	(*HttpGetAction)(nil),                       // 58: substrate.ateapi.v1.HttpGetAction
-	(*Volume)(nil),                              // 59: substrate.ateapi.v1.Volume
-	(*ExternalVolumeSource)(nil),                // 60: substrate.ateapi.v1.ExternalVolumeSource
-	(*ImageVolumeSource)(nil),                   // 61: substrate.ateapi.v1.ImageVolumeSource
-	(*DurableDirVolumeSource)(nil),              // 62: substrate.ateapi.v1.DurableDirVolumeSource
-	(*ExternalVolumeTemplate)(nil),              // 63: substrate.ateapi.v1.ExternalVolumeTemplate
-	(*ExternalVolumeClass)(nil),                 // 64: substrate.ateapi.v1.ExternalVolumeClass
-	(*CsiExternalVolumeClass)(nil),              // 65: substrate.ateapi.v1.CsiExternalVolumeClass
-	(*CsiDriver)(nil),                           // 66: substrate.ateapi.v1.CsiDriver
-	(*CsiDriverEndpoint)(nil),                   // 67: substrate.ateapi.v1.CsiDriverEndpoint
-	(*CsiDriverTlsConfig)(nil),                  // 68: substrate.ateapi.v1.CsiDriverTlsConfig
-	(*SystemInfoVolumeSource)(nil),              // 69: substrate.ateapi.v1.SystemInfoVolumeSource
-	(*SystemInfoDataSource)(nil),                // 70: substrate.ateapi.v1.SystemInfoDataSource
-	(*ActorMetadataDataSource)(nil),             // 71: substrate.ateapi.v1.ActorMetadataDataSource
-	(*ActorMetadataItem)(nil),                   // 72: substrate.ateapi.v1.ActorMetadataItem
-	(*TrustBundleDataSource)(nil),               // 73: substrate.ateapi.v1.TrustBundleDataSource
-	(*VolumeMount)(nil),                         // 74: substrate.ateapi.v1.VolumeMount
-	(*CreateAtespaceRequest)(nil),               // 75: substrate.ateapi.v1.CreateAtespaceRequest
-	(*GetAtespaceRequest)(nil),                  // 76: substrate.ateapi.v1.GetAtespaceRequest
-	(*ListAtespacesRequest)(nil),                // 77: substrate.ateapi.v1.ListAtespacesRequest
-	(*ListAtespacesResponse)(nil),               // 78: substrate.ateapi.v1.ListAtespacesResponse
-	(*DeleteAtespaceRequest)(nil),               // 79: substrate.ateapi.v1.DeleteAtespaceRequest
-	(*CreateCsiDriverRequest)(nil),              // 80: substrate.ateapi.v1.CreateCsiDriverRequest
-	(*GetCsiDriverRequest)(nil),                 // 81: substrate.ateapi.v1.GetCsiDriverRequest
-	(*ListCsiDriversRequest)(nil),               // 82: substrate.ateapi.v1.ListCsiDriversRequest
-	(*ListCsiDriversResponse)(nil),              // 83: substrate.ateapi.v1.ListCsiDriversResponse
-	(*UpdateCsiDriverRequest)(nil),              // 84: substrate.ateapi.v1.UpdateCsiDriverRequest
-	(*DeleteCsiDriverRequest)(nil),              // 85: substrate.ateapi.v1.DeleteCsiDriverRequest
-	(*CreateExternalVolumeClassRequest)(nil),    // 86: substrate.ateapi.v1.CreateExternalVolumeClassRequest
-	(*GetExternalVolumeClassRequest)(nil),       // 87: substrate.ateapi.v1.GetExternalVolumeClassRequest
-	(*ListExternalVolumeClassesRequest)(nil),    // 88: substrate.ateapi.v1.ListExternalVolumeClassesRequest
-	(*ListExternalVolumeClassesResponse)(nil),   // 89: substrate.ateapi.v1.ListExternalVolumeClassesResponse
-	(*DeleteExternalVolumeClassRequest)(nil),    // 90: substrate.ateapi.v1.DeleteExternalVolumeClassRequest
-	(*CreateActorTemplateRequest)(nil),          // 91: substrate.ateapi.v1.CreateActorTemplateRequest
-	(*GetActorTemplateRequest)(nil),             // 92: substrate.ateapi.v1.GetActorTemplateRequest
-	(*ListActorTemplatesRequest)(nil),           // 93: substrate.ateapi.v1.ListActorTemplatesRequest
-	(*ListActorTemplatesResponse)(nil),          // 94: substrate.ateapi.v1.ListActorTemplatesResponse
-	(*DeleteActorTemplateRequest)(nil),          // 95: substrate.ateapi.v1.DeleteActorTemplateRequest
-	(*GetActorRequest)(nil),                     // 96: substrate.ateapi.v1.GetActorRequest
-	(*CreateActorRequest)(nil),                  // 97: substrate.ateapi.v1.CreateActorRequest
-	(*UpdateActorRequest)(nil),                  // 98: substrate.ateapi.v1.UpdateActorRequest
-	(*SuspendActorRequest)(nil),                 // 99: substrate.ateapi.v1.SuspendActorRequest
-	(*SuspendActorResponse)(nil),                // 100: substrate.ateapi.v1.SuspendActorResponse
-	(*SuspendOptions)(nil),                      // 101: substrate.ateapi.v1.SuspendOptions
-	(*ResumeActorRequest)(nil),                  // 102: substrate.ateapi.v1.ResumeActorRequest
-	(*ResumeActorResponse)(nil),                 // 103: substrate.ateapi.v1.ResumeActorResponse
-	(*RevertActorRequest)(nil),                  // 104: substrate.ateapi.v1.RevertActorRequest
-	(*RevertActorResponse)(nil),                 // 105: substrate.ateapi.v1.RevertActorResponse
-	(*DeleteActorRequest)(nil),                  // 106: substrate.ateapi.v1.DeleteActorRequest
-	(*GetActorEgressPolicyRequest)(nil),         // 107: substrate.ateapi.v1.GetActorEgressPolicyRequest
-	(*CreateActorEgressPolicyRequest)(nil),      // 108: substrate.ateapi.v1.CreateActorEgressPolicyRequest
-	(*UpdateActorEgressPolicyRequest)(nil),      // 109: substrate.ateapi.v1.UpdateActorEgressPolicyRequest
-	(*DeleteActorEgressPolicyRequest)(nil),      // 110: substrate.ateapi.v1.DeleteActorEgressPolicyRequest
-	(*GetTagRequest)(nil),                       // 111: substrate.ateapi.v1.GetTagRequest
-	(*MintActorJwtRequest)(nil),                 // 112: substrate.ateapi.v1.MintActorJwtRequest
-	(*MintActorJwtResponse)(nil),                // 113: substrate.ateapi.v1.MintActorJwtResponse
-	(*MintActorCertificateRequest)(nil),         // 114: substrate.ateapi.v1.MintActorCertificateRequest
-	(*MintActorCertificateResponse)(nil),        // 115: substrate.ateapi.v1.MintActorCertificateResponse
-	(*ListTagsRequest)(nil),                     // 116: substrate.ateapi.v1.ListTagsRequest
-	(*ListTagsResponse)(nil),                    // 117: substrate.ateapi.v1.ListTagsResponse
-	(*CreateTagRequest)(nil),                    // 118: substrate.ateapi.v1.CreateTagRequest
-	(*UpdateTagRequest)(nil),                    // 119: substrate.ateapi.v1.UpdateTagRequest
-	(*DeleteTagRequest)(nil),                    // 120: substrate.ateapi.v1.DeleteTagRequest
-	(*GetExternalVolumeRequest)(nil),            // 121: substrate.ateapi.v1.GetExternalVolumeRequest
-	(*ListExternalVolumesRequest)(nil),          // 122: substrate.ateapi.v1.ListExternalVolumesRequest
-	(*ListExternalVolumesResponse)(nil),         // 123: substrate.ateapi.v1.ListExternalVolumesResponse
-	(*DeleteOptions)(nil),                       // 124: substrate.ateapi.v1.DeleteOptions
-	(*ListOptions)(nil),                         // 125: substrate.ateapi.v1.ListOptions
-	(*ListWorkerActorAssignmentsRequest)(nil),   // 126: substrate.ateapi.v1.ListWorkerActorAssignmentsRequest
-	(*ListWorkerActorAssignmentsResponse)(nil),  // 127: substrate.ateapi.v1.ListWorkerActorAssignmentsResponse
-	(*ListWorkersRequest)(nil),                  // 128: substrate.ateapi.v1.ListWorkersRequest
-	(*ListWorkersResponse)(nil),                 // 129: substrate.ateapi.v1.ListWorkersResponse
-	(*GetWorkerRequest)(nil),                    // 130: substrate.ateapi.v1.GetWorkerRequest
-	(*CreateWorkerRequest)(nil),                 // 131: substrate.ateapi.v1.CreateWorkerRequest
-	(*UpdateWorkerRequest)(nil),                 // 132: substrate.ateapi.v1.UpdateWorkerRequest
-	(*DeleteWorkerRequest)(nil),                 // 133: substrate.ateapi.v1.DeleteWorkerRequest
-	(*DrainWorkerRequest)(nil),                  // 134: substrate.ateapi.v1.DrainWorkerRequest
-	(*DrainWorkerResponse)(nil),                 // 135: substrate.ateapi.v1.DrainWorkerResponse
-	(*MarkWorkerAvailableRequest)(nil),          // 136: substrate.ateapi.v1.MarkWorkerAvailableRequest
-	(*MarkWorkerAvailableResponse)(nil),         // 137: substrate.ateapi.v1.MarkWorkerAvailableResponse
-	(*MarkWorkerUnavailableRequest)(nil),        // 138: substrate.ateapi.v1.MarkWorkerUnavailableRequest
-	(*MarkWorkerUnavailableResponse)(nil),       // 139: substrate.ateapi.v1.MarkWorkerUnavailableResponse
-	(*ListActorsRequest)(nil),                   // 140: substrate.ateapi.v1.ListActorsRequest
-	(*ListActorsResponse)(nil),                  // 141: substrate.ateapi.v1.ListActorsResponse
-	(*Worker)(nil),                              // 142: substrate.ateapi.v1.Worker
-	(*WorkerStatus)(nil),                        // 143: substrate.ateapi.v1.WorkerStatus
-	(*WorkerSandboxClass)(nil),                  // 144: substrate.ateapi.v1.WorkerSandboxClass
-	(*WorkerSandboxRuntime)(nil),                // 145: substrate.ateapi.v1.WorkerSandboxRuntime
-	(*RuntimeOverhead)(nil),                     // 146: substrate.ateapi.v1.RuntimeOverhead
-	(*ActorSandboxRuntime)(nil),                 // 147: substrate.ateapi.v1.ActorSandboxRuntime
-	(*VersionedSandboxCompat)(nil),              // 148: substrate.ateapi.v1.VersionedSandboxCompat
-	(*AttributeEntry)(nil),                      // 149: substrate.ateapi.v1.AttributeEntry
-	(*WorkerResources)(nil),                     // 150: substrate.ateapi.v1.WorkerResources
-	(*ActorAssignment)(nil),                     // 151: substrate.ateapi.v1.ActorAssignment
-	(*AcquireWorkerEpochRequest)(nil),           // 152: substrate.ateapi.v1.AcquireWorkerEpochRequest
-	(*AcquireWorkerEpochResponse)(nil),          // 153: substrate.ateapi.v1.AcquireWorkerEpochResponse
-	(*RegisterWorkerRequest)(nil),               // 154: substrate.ateapi.v1.RegisterWorkerRequest
-	(*RegisterWorkerResponse)(nil),              // 155: substrate.ateapi.v1.RegisterWorkerResponse
-	(*SetWorkerSandboxRuntimesRequest)(nil),     // 156: substrate.ateapi.v1.SetWorkerSandboxRuntimesRequest
-	(*SetWorkerSandboxRuntimesResponse)(nil),    // 157: substrate.ateapi.v1.SetWorkerSandboxRuntimesResponse
-	(*MintWorkerActorCertificateRequest)(nil),   // 158: substrate.ateapi.v1.MintWorkerActorCertificateRequest
-	(*MintWorkerActorCertificateResponse)(nil),  // 159: substrate.ateapi.v1.MintWorkerActorCertificateResponse
-	(*MintWorkerActorJwtRequest)(nil),           // 160: substrate.ateapi.v1.MintWorkerActorJwtRequest
-	(*MintWorkerActorJwtResponse)(nil),          // 161: substrate.ateapi.v1.MintWorkerActorJwtResponse
-	(*RequestActorSuspendRequest)(nil),          // 162: substrate.ateapi.v1.RequestActorSuspendRequest
-	(*RequestActorSuspendResponse)(nil),         // 163: substrate.ateapi.v1.RequestActorSuspendResponse
-	(*ReportActorCrashedRequest)(nil),           // 164: substrate.ateapi.v1.ReportActorCrashedRequest
-	(*ReportActorCrashedResponse)(nil),          // 165: substrate.ateapi.v1.ReportActorCrashedResponse
-	(*ReportActorSnapshotStateRequest)(nil),     // 166: substrate.ateapi.v1.ReportActorSnapshotStateRequest
-	(*ReportActorSnapshotStateResponse)(nil),    // 167: substrate.ateapi.v1.ReportActorSnapshotStateResponse
-	(*ActorSnapshotState)(nil),                  // 168: substrate.ateapi.v1.ActorSnapshotState
-	(*SnapshotReport)(nil),                      // 169: substrate.ateapi.v1.SnapshotReport
-	(*AccessPolicy)(nil),                        // 170: substrate.ateapi.v1.AccessPolicy
-	(*Binding)(nil),                             // 171: substrate.ateapi.v1.Binding
-	(*GetGlobalAccessPolicyRequest)(nil),        // 172: substrate.ateapi.v1.GetGlobalAccessPolicyRequest
-	(*CreateGlobalAccessPolicyRequest)(nil),     // 173: substrate.ateapi.v1.CreateGlobalAccessPolicyRequest
-	(*UpdateGlobalAccessPolicyRequest)(nil),     // 174: substrate.ateapi.v1.UpdateGlobalAccessPolicyRequest
-	(*GetAtespaceAccessPolicyRequest)(nil),      // 175: substrate.ateapi.v1.GetAtespaceAccessPolicyRequest
-	(*CreateAtespaceAccessPolicyRequest)(nil),   // 176: substrate.ateapi.v1.CreateAtespaceAccessPolicyRequest
-	(*UpdateAtespaceAccessPolicyRequest)(nil),   // 177: substrate.ateapi.v1.UpdateAtespaceAccessPolicyRequest
-	(*DeleteAtespaceAccessPolicyRequest)(nil),   // 178: substrate.ateapi.v1.DeleteAtespaceAccessPolicyRequest
-	(*ResourceAnnotation)(nil),                  // 179: substrate.ateapi.v1.ResourceAnnotation
-	(*MethodAnnotation)(nil),                    // 180: substrate.ateapi.v1.MethodAnnotation
-	(*MethodPreviewGate)(nil),                   // 181: substrate.ateapi.v1.MethodPreviewGate
-	(*FieldAnnotation)(nil),                     // 182: substrate.ateapi.v1.FieldAnnotation
-	(*FieldPreviewGate)(nil),                    // 183: substrate.ateapi.v1.FieldPreviewGate
-	nil,                                         // 184: substrate.ateapi.v1.Selector.MatchLabelsEntry
-	nil,                                         // 185: substrate.ateapi.v1.CsiVolumeStatus.VolumeContextEntry
-	nil,                                         // 186: substrate.ateapi.v1.CsiExternalVolumeClass.ParametersEntry
-	(*ResumeActorRequest_Options)(nil),          // 187: substrate.ateapi.v1.ResumeActorRequest.Options
-	(*RevertActorRequest_Options)(nil),          // 188: substrate.ateapi.v1.RevertActorRequest.Options
-	(*MintActorCertificateRequest_Options)(nil), // 189: substrate.ateapi.v1.MintActorCertificateRequest.Options
-	nil,                                 // 190: substrate.ateapi.v1.Worker.LabelsEntry
-	(*timestamppb.Timestamp)(nil),       // 191: google.protobuf.Timestamp
-	(*descriptorpb.MessageOptions)(nil), // 192: google.protobuf.MessageOptions
-	(*descriptorpb.MethodOptions)(nil),  // 193: google.protobuf.MethodOptions
-	(*descriptorpb.FieldOptions)(nil),   // 194: google.protobuf.FieldOptions
+	(CsiDriverVolumeGroupPolicy)(0),             // 8: substrate.ateapi.v1.CsiDriverVolumeGroupPolicy
+	(ActorMetadataField)(0),                     // 9: substrate.ateapi.v1.ActorMetadataField
+	(DurabilityMode)(0),                         // 10: substrate.ateapi.v1.DurabilityMode
+	(WorkerState)(0),                            // 11: substrate.ateapi.v1.WorkerState
+	(Scope)(0),                                  // 12: substrate.ateapi.v1.Scope
+	(*ObjectSnapshot)(nil),                      // 13: substrate.ateapi.v1.ObjectSnapshot
+	(*SnapshotStorage)(nil),                     // 14: substrate.ateapi.v1.SnapshotStorage
+	(*Snapshot)(nil),                            // 15: substrate.ateapi.v1.Snapshot
+	(*Selector)(nil),                            // 16: substrate.ateapi.v1.Selector
+	(*ResourceMetadata)(nil),                    // 17: substrate.ateapi.v1.ResourceMetadata
+	(*ActorExternalVolume)(nil),                 // 18: substrate.ateapi.v1.ActorExternalVolume
+	(*Actor)(nil),                               // 19: substrate.ateapi.v1.Actor
+	(*EgressPolicy)(nil),                        // 20: substrate.ateapi.v1.EgressPolicy
+	(*EgressPolicyTemplate)(nil),                // 21: substrate.ateapi.v1.EgressPolicyTemplate
+	(*EgressRule)(nil),                          // 22: substrate.ateapi.v1.EgressRule
+	(*HttpRule)(nil),                            // 23: substrate.ateapi.v1.HttpRule
+	(*HttpsRule)(nil),                           // 24: substrate.ateapi.v1.HttpsRule
+	(*HttpsUpstreamTlsEffects)(nil),             // 25: substrate.ateapi.v1.HttpsUpstreamTlsEffects
+	(*ClientCertificateSource)(nil),             // 26: substrate.ateapi.v1.ClientCertificateSource
+	(*ClientCertificateProviderBundle)(nil),     // 27: substrate.ateapi.v1.ClientCertificateProviderBundle
+	(*ActorClientCertificateSource)(nil),        // 28: substrate.ateapi.v1.ActorClientCertificateSource
+	(*TlsPassthroughRule)(nil),                  // 29: substrate.ateapi.v1.TlsPassthroughRule
+	(*Ports)(nil),                               // 30: substrate.ateapi.v1.Ports
+	(*AllPorts)(nil),                            // 31: substrate.ateapi.v1.AllPorts
+	(*HttpRuleEffects)(nil),                     // 32: substrate.ateapi.v1.HttpRuleEffects
+	(*CredentialHeader)(nil),                    // 33: substrate.ateapi.v1.CredentialHeader
+	(*TokenExchangeSource)(nil),                 // 34: substrate.ateapi.v1.TokenExchangeSource
+	(*FormEntry)(nil),                           // 35: substrate.ateapi.v1.FormEntry
+	(*ActorJwtSource)(nil),                      // 36: substrate.ateapi.v1.ActorJwtSource
+	(*ActorStatus)(nil),                         // 37: substrate.ateapi.v1.ActorStatus
+	(*ActorCrash)(nil),                          // 38: substrate.ateapi.v1.ActorCrash
+	(*WorkerAssignment)(nil),                    // 39: substrate.ateapi.v1.WorkerAssignment
+	(*TagStatus)(nil),                           // 40: substrate.ateapi.v1.TagStatus
+	(*Tag)(nil),                                 // 41: substrate.ateapi.v1.Tag
+	(*ExternalVolume)(nil),                      // 42: substrate.ateapi.v1.ExternalVolume
+	(*ExternalVolumeStatus)(nil),                // 43: substrate.ateapi.v1.ExternalVolumeStatus
+	(*CsiVolumeStatus)(nil),                     // 44: substrate.ateapi.v1.CsiVolumeStatus
+	(*Atespace)(nil),                            // 45: substrate.ateapi.v1.Atespace
+	(*ObjectRef)(nil),                           // 46: substrate.ateapi.v1.ObjectRef
+	(*ActorTemplate)(nil),                       // 47: substrate.ateapi.v1.ActorTemplate
+	(*ResourceRequirements)(nil),                // 48: substrate.ateapi.v1.ResourceRequirements
+	(*Resources)(nil),                           // 49: substrate.ateapi.v1.Resources
+	(*GoldenSnapshotStatus)(nil),                // 50: substrate.ateapi.v1.GoldenSnapshotStatus
+	(*ActorTemplateStatus)(nil),                 // 51: substrate.ateapi.v1.ActorTemplateStatus
+	(*SnapshotConfig)(nil),                      // 52: substrate.ateapi.v1.SnapshotConfig
+	(*GoldenSnapshotConfig)(nil),                // 53: substrate.ateapi.v1.GoldenSnapshotConfig
+	(*Container)(nil),                           // 54: substrate.ateapi.v1.Container
+	(*SecurityContext)(nil),                     // 55: substrate.ateapi.v1.SecurityContext
+	(*Capabilities)(nil),                        // 56: substrate.ateapi.v1.Capabilities
+	(*EnvVar)(nil),                              // 57: substrate.ateapi.v1.EnvVar
+	(*WakeupProbe)(nil),                         // 58: substrate.ateapi.v1.WakeupProbe
+	(*HttpGetAction)(nil),                       // 59: substrate.ateapi.v1.HttpGetAction
+	(*Volume)(nil),                              // 60: substrate.ateapi.v1.Volume
+	(*ExternalVolumeSource)(nil),                // 61: substrate.ateapi.v1.ExternalVolumeSource
+	(*ImageVolumeSource)(nil),                   // 62: substrate.ateapi.v1.ImageVolumeSource
+	(*DurableDirVolumeSource)(nil),              // 63: substrate.ateapi.v1.DurableDirVolumeSource
+	(*ExternalVolumeTemplate)(nil),              // 64: substrate.ateapi.v1.ExternalVolumeTemplate
+	(*ExternalVolumeClass)(nil),                 // 65: substrate.ateapi.v1.ExternalVolumeClass
+	(*CsiExternalVolumeClass)(nil),              // 66: substrate.ateapi.v1.CsiExternalVolumeClass
+	(*CsiDriver)(nil),                           // 67: substrate.ateapi.v1.CsiDriver
+	(*CsiDriverEndpoint)(nil),                   // 68: substrate.ateapi.v1.CsiDriverEndpoint
+	(*CsiDriverTlsConfig)(nil),                  // 69: substrate.ateapi.v1.CsiDriverTlsConfig
+	(*SystemInfoVolumeSource)(nil),              // 70: substrate.ateapi.v1.SystemInfoVolumeSource
+	(*SystemInfoDataSource)(nil),                // 71: substrate.ateapi.v1.SystemInfoDataSource
+	(*ActorMetadataDataSource)(nil),             // 72: substrate.ateapi.v1.ActorMetadataDataSource
+	(*ActorMetadataItem)(nil),                   // 73: substrate.ateapi.v1.ActorMetadataItem
+	(*TrustBundleDataSource)(nil),               // 74: substrate.ateapi.v1.TrustBundleDataSource
+	(*VolumeMount)(nil),                         // 75: substrate.ateapi.v1.VolumeMount
+	(*CreateAtespaceRequest)(nil),               // 76: substrate.ateapi.v1.CreateAtespaceRequest
+	(*GetAtespaceRequest)(nil),                  // 77: substrate.ateapi.v1.GetAtespaceRequest
+	(*ListAtespacesRequest)(nil),                // 78: substrate.ateapi.v1.ListAtespacesRequest
+	(*ListAtespacesResponse)(nil),               // 79: substrate.ateapi.v1.ListAtespacesResponse
+	(*DeleteAtespaceRequest)(nil),               // 80: substrate.ateapi.v1.DeleteAtespaceRequest
+	(*CreateCsiDriverRequest)(nil),              // 81: substrate.ateapi.v1.CreateCsiDriverRequest
+	(*GetCsiDriverRequest)(nil),                 // 82: substrate.ateapi.v1.GetCsiDriverRequest
+	(*ListCsiDriversRequest)(nil),               // 83: substrate.ateapi.v1.ListCsiDriversRequest
+	(*ListCsiDriversResponse)(nil),              // 84: substrate.ateapi.v1.ListCsiDriversResponse
+	(*UpdateCsiDriverRequest)(nil),              // 85: substrate.ateapi.v1.UpdateCsiDriverRequest
+	(*DeleteCsiDriverRequest)(nil),              // 86: substrate.ateapi.v1.DeleteCsiDriverRequest
+	(*CreateExternalVolumeClassRequest)(nil),    // 87: substrate.ateapi.v1.CreateExternalVolumeClassRequest
+	(*GetExternalVolumeClassRequest)(nil),       // 88: substrate.ateapi.v1.GetExternalVolumeClassRequest
+	(*ListExternalVolumeClassesRequest)(nil),    // 89: substrate.ateapi.v1.ListExternalVolumeClassesRequest
+	(*ListExternalVolumeClassesResponse)(nil),   // 90: substrate.ateapi.v1.ListExternalVolumeClassesResponse
+	(*DeleteExternalVolumeClassRequest)(nil),    // 91: substrate.ateapi.v1.DeleteExternalVolumeClassRequest
+	(*CreateActorTemplateRequest)(nil),          // 92: substrate.ateapi.v1.CreateActorTemplateRequest
+	(*GetActorTemplateRequest)(nil),             // 93: substrate.ateapi.v1.GetActorTemplateRequest
+	(*ListActorTemplatesRequest)(nil),           // 94: substrate.ateapi.v1.ListActorTemplatesRequest
+	(*ListActorTemplatesResponse)(nil),          // 95: substrate.ateapi.v1.ListActorTemplatesResponse
+	(*DeleteActorTemplateRequest)(nil),          // 96: substrate.ateapi.v1.DeleteActorTemplateRequest
+	(*GetActorRequest)(nil),                     // 97: substrate.ateapi.v1.GetActorRequest
+	(*CreateActorRequest)(nil),                  // 98: substrate.ateapi.v1.CreateActorRequest
+	(*UpdateActorRequest)(nil),                  // 99: substrate.ateapi.v1.UpdateActorRequest
+	(*SuspendActorRequest)(nil),                 // 100: substrate.ateapi.v1.SuspendActorRequest
+	(*SuspendActorResponse)(nil),                // 101: substrate.ateapi.v1.SuspendActorResponse
+	(*SuspendOptions)(nil),                      // 102: substrate.ateapi.v1.SuspendOptions
+	(*ResumeActorRequest)(nil),                  // 103: substrate.ateapi.v1.ResumeActorRequest
+	(*ResumeActorResponse)(nil),                 // 104: substrate.ateapi.v1.ResumeActorResponse
+	(*RevertActorRequest)(nil),                  // 105: substrate.ateapi.v1.RevertActorRequest
+	(*RevertActorResponse)(nil),                 // 106: substrate.ateapi.v1.RevertActorResponse
+	(*DeleteActorRequest)(nil),                  // 107: substrate.ateapi.v1.DeleteActorRequest
+	(*GetActorEgressPolicyRequest)(nil),         // 108: substrate.ateapi.v1.GetActorEgressPolicyRequest
+	(*CreateActorEgressPolicyRequest)(nil),      // 109: substrate.ateapi.v1.CreateActorEgressPolicyRequest
+	(*UpdateActorEgressPolicyRequest)(nil),      // 110: substrate.ateapi.v1.UpdateActorEgressPolicyRequest
+	(*DeleteActorEgressPolicyRequest)(nil),      // 111: substrate.ateapi.v1.DeleteActorEgressPolicyRequest
+	(*GetTagRequest)(nil),                       // 112: substrate.ateapi.v1.GetTagRequest
+	(*MintActorJwtRequest)(nil),                 // 113: substrate.ateapi.v1.MintActorJwtRequest
+	(*MintActorJwtResponse)(nil),                // 114: substrate.ateapi.v1.MintActorJwtResponse
+	(*MintActorCertificateRequest)(nil),         // 115: substrate.ateapi.v1.MintActorCertificateRequest
+	(*MintActorCertificateResponse)(nil),        // 116: substrate.ateapi.v1.MintActorCertificateResponse
+	(*ListTagsRequest)(nil),                     // 117: substrate.ateapi.v1.ListTagsRequest
+	(*ListTagsResponse)(nil),                    // 118: substrate.ateapi.v1.ListTagsResponse
+	(*CreateTagRequest)(nil),                    // 119: substrate.ateapi.v1.CreateTagRequest
+	(*UpdateTagRequest)(nil),                    // 120: substrate.ateapi.v1.UpdateTagRequest
+	(*DeleteTagRequest)(nil),                    // 121: substrate.ateapi.v1.DeleteTagRequest
+	(*GetExternalVolumeRequest)(nil),            // 122: substrate.ateapi.v1.GetExternalVolumeRequest
+	(*ListExternalVolumesRequest)(nil),          // 123: substrate.ateapi.v1.ListExternalVolumesRequest
+	(*ListExternalVolumesResponse)(nil),         // 124: substrate.ateapi.v1.ListExternalVolumesResponse
+	(*DeleteOptions)(nil),                       // 125: substrate.ateapi.v1.DeleteOptions
+	(*ListOptions)(nil),                         // 126: substrate.ateapi.v1.ListOptions
+	(*ListWorkerActorAssignmentsRequest)(nil),   // 127: substrate.ateapi.v1.ListWorkerActorAssignmentsRequest
+	(*ListWorkerActorAssignmentsResponse)(nil),  // 128: substrate.ateapi.v1.ListWorkerActorAssignmentsResponse
+	(*ListWorkersRequest)(nil),                  // 129: substrate.ateapi.v1.ListWorkersRequest
+	(*ListWorkersResponse)(nil),                 // 130: substrate.ateapi.v1.ListWorkersResponse
+	(*GetWorkerRequest)(nil),                    // 131: substrate.ateapi.v1.GetWorkerRequest
+	(*CreateWorkerRequest)(nil),                 // 132: substrate.ateapi.v1.CreateWorkerRequest
+	(*UpdateWorkerRequest)(nil),                 // 133: substrate.ateapi.v1.UpdateWorkerRequest
+	(*DeleteWorkerRequest)(nil),                 // 134: substrate.ateapi.v1.DeleteWorkerRequest
+	(*DrainWorkerRequest)(nil),                  // 135: substrate.ateapi.v1.DrainWorkerRequest
+	(*DrainWorkerResponse)(nil),                 // 136: substrate.ateapi.v1.DrainWorkerResponse
+	(*MarkWorkerAvailableRequest)(nil),          // 137: substrate.ateapi.v1.MarkWorkerAvailableRequest
+	(*MarkWorkerAvailableResponse)(nil),         // 138: substrate.ateapi.v1.MarkWorkerAvailableResponse
+	(*MarkWorkerUnavailableRequest)(nil),        // 139: substrate.ateapi.v1.MarkWorkerUnavailableRequest
+	(*MarkWorkerUnavailableResponse)(nil),       // 140: substrate.ateapi.v1.MarkWorkerUnavailableResponse
+	(*ListActorsRequest)(nil),                   // 141: substrate.ateapi.v1.ListActorsRequest
+	(*ListActorsResponse)(nil),                  // 142: substrate.ateapi.v1.ListActorsResponse
+	(*Worker)(nil),                              // 143: substrate.ateapi.v1.Worker
+	(*WorkerStatus)(nil),                        // 144: substrate.ateapi.v1.WorkerStatus
+	(*WorkerSandboxClass)(nil),                  // 145: substrate.ateapi.v1.WorkerSandboxClass
+	(*WorkerSandboxRuntime)(nil),                // 146: substrate.ateapi.v1.WorkerSandboxRuntime
+	(*RuntimeOverhead)(nil),                     // 147: substrate.ateapi.v1.RuntimeOverhead
+	(*ActorSandboxRuntime)(nil),                 // 148: substrate.ateapi.v1.ActorSandboxRuntime
+	(*VersionedSandboxCompat)(nil),              // 149: substrate.ateapi.v1.VersionedSandboxCompat
+	(*AttributeEntry)(nil),                      // 150: substrate.ateapi.v1.AttributeEntry
+	(*WorkerResources)(nil),                     // 151: substrate.ateapi.v1.WorkerResources
+	(*ActorAssignment)(nil),                     // 152: substrate.ateapi.v1.ActorAssignment
+	(*AcquireWorkerEpochRequest)(nil),           // 153: substrate.ateapi.v1.AcquireWorkerEpochRequest
+	(*AcquireWorkerEpochResponse)(nil),          // 154: substrate.ateapi.v1.AcquireWorkerEpochResponse
+	(*RegisterWorkerRequest)(nil),               // 155: substrate.ateapi.v1.RegisterWorkerRequest
+	(*RegisterWorkerResponse)(nil),              // 156: substrate.ateapi.v1.RegisterWorkerResponse
+	(*SetWorkerSandboxRuntimesRequest)(nil),     // 157: substrate.ateapi.v1.SetWorkerSandboxRuntimesRequest
+	(*SetWorkerSandboxRuntimesResponse)(nil),    // 158: substrate.ateapi.v1.SetWorkerSandboxRuntimesResponse
+	(*MintWorkerActorCertificateRequest)(nil),   // 159: substrate.ateapi.v1.MintWorkerActorCertificateRequest
+	(*MintWorkerActorCertificateResponse)(nil),  // 160: substrate.ateapi.v1.MintWorkerActorCertificateResponse
+	(*MintWorkerActorJwtRequest)(nil),           // 161: substrate.ateapi.v1.MintWorkerActorJwtRequest
+	(*MintWorkerActorJwtResponse)(nil),          // 162: substrate.ateapi.v1.MintWorkerActorJwtResponse
+	(*RequestActorSuspendRequest)(nil),          // 163: substrate.ateapi.v1.RequestActorSuspendRequest
+	(*RequestActorSuspendResponse)(nil),         // 164: substrate.ateapi.v1.RequestActorSuspendResponse
+	(*ReportActorCrashedRequest)(nil),           // 165: substrate.ateapi.v1.ReportActorCrashedRequest
+	(*ReportActorCrashedResponse)(nil),          // 166: substrate.ateapi.v1.ReportActorCrashedResponse
+	(*ReportActorSnapshotStateRequest)(nil),     // 167: substrate.ateapi.v1.ReportActorSnapshotStateRequest
+	(*ReportActorSnapshotStateResponse)(nil),    // 168: substrate.ateapi.v1.ReportActorSnapshotStateResponse
+	(*ActorSnapshotState)(nil),                  // 169: substrate.ateapi.v1.ActorSnapshotState
+	(*SnapshotReport)(nil),                      // 170: substrate.ateapi.v1.SnapshotReport
+	(*AccessPolicy)(nil),                        // 171: substrate.ateapi.v1.AccessPolicy
+	(*Binding)(nil),                             // 172: substrate.ateapi.v1.Binding
+	(*GetGlobalAccessPolicyRequest)(nil),        // 173: substrate.ateapi.v1.GetGlobalAccessPolicyRequest
+	(*CreateGlobalAccessPolicyRequest)(nil),     // 174: substrate.ateapi.v1.CreateGlobalAccessPolicyRequest
+	(*UpdateGlobalAccessPolicyRequest)(nil),     // 175: substrate.ateapi.v1.UpdateGlobalAccessPolicyRequest
+	(*GetAtespaceAccessPolicyRequest)(nil),      // 176: substrate.ateapi.v1.GetAtespaceAccessPolicyRequest
+	(*CreateAtespaceAccessPolicyRequest)(nil),   // 177: substrate.ateapi.v1.CreateAtespaceAccessPolicyRequest
+	(*UpdateAtespaceAccessPolicyRequest)(nil),   // 178: substrate.ateapi.v1.UpdateAtespaceAccessPolicyRequest
+	(*DeleteAtespaceAccessPolicyRequest)(nil),   // 179: substrate.ateapi.v1.DeleteAtespaceAccessPolicyRequest
+	(*ResourceAnnotation)(nil),                  // 180: substrate.ateapi.v1.ResourceAnnotation
+	(*MethodAnnotation)(nil),                    // 181: substrate.ateapi.v1.MethodAnnotation
+	(*MethodPreviewGate)(nil),                   // 182: substrate.ateapi.v1.MethodPreviewGate
+	(*FieldAnnotation)(nil),                     // 183: substrate.ateapi.v1.FieldAnnotation
+	(*FieldPreviewGate)(nil),                    // 184: substrate.ateapi.v1.FieldPreviewGate
+	nil,                                         // 185: substrate.ateapi.v1.Selector.MatchLabelsEntry
+	nil,                                         // 186: substrate.ateapi.v1.CsiVolumeStatus.VolumeContextEntry
+	nil,                                         // 187: substrate.ateapi.v1.CsiExternalVolumeClass.ParametersEntry
+	(*ResumeActorRequest_Options)(nil),          // 188: substrate.ateapi.v1.ResumeActorRequest.Options
+	(*RevertActorRequest_Options)(nil),          // 189: substrate.ateapi.v1.RevertActorRequest.Options
+	(*MintActorCertificateRequest_Options)(nil), // 190: substrate.ateapi.v1.MintActorCertificateRequest.Options
+	nil,                                 // 191: substrate.ateapi.v1.Worker.LabelsEntry
+	(*timestamppb.Timestamp)(nil),       // 192: google.protobuf.Timestamp
+	(*descriptorpb.MessageOptions)(nil), // 193: google.protobuf.MessageOptions
+	(*descriptorpb.MethodOptions)(nil),  // 194: google.protobuf.MethodOptions
+	(*descriptorpb.FieldOptions)(nil),   // 195: google.protobuf.FieldOptions
 }
 var file_api_ateapi_v1_ateapi_proto_depIdxs = []int32{
 	1,   // 0: substrate.ateapi.v1.SnapshotStorage.state:type_name -> substrate.ateapi.v1.SnapshotStorageState
-	12,  // 1: substrate.ateapi.v1.SnapshotStorage.object:type_name -> substrate.ateapi.v1.ObjectSnapshot
+	13,  // 1: substrate.ateapi.v1.SnapshotStorage.object:type_name -> substrate.ateapi.v1.ObjectSnapshot
 	0,   // 2: substrate.ateapi.v1.Snapshot.owner:type_name -> substrate.ateapi.v1.SnapshotOwner
 	2,   // 3: substrate.ateapi.v1.Snapshot.fidelity:type_name -> substrate.ateapi.v1.SnapshotFidelity
-	13,  // 4: substrate.ateapi.v1.Snapshot.durable_snapshot:type_name -> substrate.ateapi.v1.SnapshotStorage
-	147, // 5: substrate.ateapi.v1.Snapshot.sandbox_runtime:type_name -> substrate.ateapi.v1.ActorSandboxRuntime
-	184, // 6: substrate.ateapi.v1.Selector.match_labels:type_name -> substrate.ateapi.v1.Selector.MatchLabelsEntry
-	191, // 7: substrate.ateapi.v1.ResourceMetadata.create_time:type_name -> google.protobuf.Timestamp
-	191, // 8: substrate.ateapi.v1.ResourceMetadata.update_time:type_name -> google.protobuf.Timestamp
-	191, // 9: substrate.ateapi.v1.ResourceMetadata.delete_time:type_name -> google.protobuf.Timestamp
-	45,  // 10: substrate.ateapi.v1.ActorExternalVolume.external_volume:type_name -> substrate.ateapi.v1.ObjectRef
-	16,  // 11: substrate.ateapi.v1.Actor.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
-	45,  // 12: substrate.ateapi.v1.Actor.actor_template:type_name -> substrate.ateapi.v1.ObjectRef
-	15,  // 13: substrate.ateapi.v1.Actor.worker_selector:type_name -> substrate.ateapi.v1.Selector
-	45,  // 14: substrate.ateapi.v1.Actor.source_tag:type_name -> substrate.ateapi.v1.ObjectRef
-	36,  // 15: substrate.ateapi.v1.Actor.status:type_name -> substrate.ateapi.v1.ActorStatus
-	16,  // 16: substrate.ateapi.v1.EgressPolicy.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
-	21,  // 17: substrate.ateapi.v1.EgressPolicy.rules:type_name -> substrate.ateapi.v1.EgressRule
-	21,  // 18: substrate.ateapi.v1.EgressPolicyTemplate.rules:type_name -> substrate.ateapi.v1.EgressRule
-	22,  // 19: substrate.ateapi.v1.EgressRule.http:type_name -> substrate.ateapi.v1.HttpRule
-	23,  // 20: substrate.ateapi.v1.EgressRule.https:type_name -> substrate.ateapi.v1.HttpsRule
-	28,  // 21: substrate.ateapi.v1.EgressRule.tls_passthrough:type_name -> substrate.ateapi.v1.TlsPassthroughRule
-	29,  // 22: substrate.ateapi.v1.HttpRule.ports:type_name -> substrate.ateapi.v1.Ports
-	31,  // 23: substrate.ateapi.v1.HttpRule.effects:type_name -> substrate.ateapi.v1.HttpRuleEffects
-	29,  // 24: substrate.ateapi.v1.HttpsRule.ports:type_name -> substrate.ateapi.v1.Ports
-	31,  // 25: substrate.ateapi.v1.HttpsRule.effects:type_name -> substrate.ateapi.v1.HttpRuleEffects
-	24,  // 26: substrate.ateapi.v1.HttpsRule.tls_effects:type_name -> substrate.ateapi.v1.HttpsUpstreamTlsEffects
-	25,  // 27: substrate.ateapi.v1.HttpsUpstreamTlsEffects.client_certificate:type_name -> substrate.ateapi.v1.ClientCertificateSource
-	27,  // 28: substrate.ateapi.v1.ClientCertificateSource.actor_certificate:type_name -> substrate.ateapi.v1.ActorClientCertificateSource
-	26,  // 29: substrate.ateapi.v1.ClientCertificateSource.credential_provider_bundle:type_name -> substrate.ateapi.v1.ClientCertificateProviderBundle
+	14,  // 4: substrate.ateapi.v1.Snapshot.durable_snapshot:type_name -> substrate.ateapi.v1.SnapshotStorage
+	148, // 5: substrate.ateapi.v1.Snapshot.sandbox_runtime:type_name -> substrate.ateapi.v1.ActorSandboxRuntime
+	185, // 6: substrate.ateapi.v1.Selector.match_labels:type_name -> substrate.ateapi.v1.Selector.MatchLabelsEntry
+	192, // 7: substrate.ateapi.v1.ResourceMetadata.create_time:type_name -> google.protobuf.Timestamp
+	192, // 8: substrate.ateapi.v1.ResourceMetadata.update_time:type_name -> google.protobuf.Timestamp
+	192, // 9: substrate.ateapi.v1.ResourceMetadata.delete_time:type_name -> google.protobuf.Timestamp
+	46,  // 10: substrate.ateapi.v1.ActorExternalVolume.external_volume:type_name -> substrate.ateapi.v1.ObjectRef
+	17,  // 11: substrate.ateapi.v1.Actor.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
+	46,  // 12: substrate.ateapi.v1.Actor.actor_template:type_name -> substrate.ateapi.v1.ObjectRef
+	16,  // 13: substrate.ateapi.v1.Actor.worker_selector:type_name -> substrate.ateapi.v1.Selector
+	46,  // 14: substrate.ateapi.v1.Actor.source_tag:type_name -> substrate.ateapi.v1.ObjectRef
+	37,  // 15: substrate.ateapi.v1.Actor.status:type_name -> substrate.ateapi.v1.ActorStatus
+	17,  // 16: substrate.ateapi.v1.EgressPolicy.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
+	22,  // 17: substrate.ateapi.v1.EgressPolicy.rules:type_name -> substrate.ateapi.v1.EgressRule
+	22,  // 18: substrate.ateapi.v1.EgressPolicyTemplate.rules:type_name -> substrate.ateapi.v1.EgressRule
+	23,  // 19: substrate.ateapi.v1.EgressRule.http:type_name -> substrate.ateapi.v1.HttpRule
+	24,  // 20: substrate.ateapi.v1.EgressRule.https:type_name -> substrate.ateapi.v1.HttpsRule
+	29,  // 21: substrate.ateapi.v1.EgressRule.tls_passthrough:type_name -> substrate.ateapi.v1.TlsPassthroughRule
+	30,  // 22: substrate.ateapi.v1.HttpRule.ports:type_name -> substrate.ateapi.v1.Ports
+	32,  // 23: substrate.ateapi.v1.HttpRule.effects:type_name -> substrate.ateapi.v1.HttpRuleEffects
+	30,  // 24: substrate.ateapi.v1.HttpsRule.ports:type_name -> substrate.ateapi.v1.Ports
+	32,  // 25: substrate.ateapi.v1.HttpsRule.effects:type_name -> substrate.ateapi.v1.HttpRuleEffects
+	25,  // 26: substrate.ateapi.v1.HttpsRule.tls_effects:type_name -> substrate.ateapi.v1.HttpsUpstreamTlsEffects
+	26,  // 27: substrate.ateapi.v1.HttpsUpstreamTlsEffects.client_certificate:type_name -> substrate.ateapi.v1.ClientCertificateSource
+	28,  // 28: substrate.ateapi.v1.ClientCertificateSource.actor_certificate:type_name -> substrate.ateapi.v1.ActorClientCertificateSource
+	27,  // 29: substrate.ateapi.v1.ClientCertificateSource.credential_provider_bundle:type_name -> substrate.ateapi.v1.ClientCertificateProviderBundle
 	4,   // 30: substrate.ateapi.v1.ActorClientCertificateSource.key_type:type_name -> substrate.ateapi.v1.ActorCertificateKeyType
-	29,  // 31: substrate.ateapi.v1.TlsPassthroughRule.ports:type_name -> substrate.ateapi.v1.Ports
-	30,  // 32: substrate.ateapi.v1.Ports.all:type_name -> substrate.ateapi.v1.AllPorts
-	32,  // 33: substrate.ateapi.v1.HttpRuleEffects.replace_headers:type_name -> substrate.ateapi.v1.CredentialHeader
-	35,  // 34: substrate.ateapi.v1.CredentialHeader.actor_jwt:type_name -> substrate.ateapi.v1.ActorJwtSource
-	33,  // 35: substrate.ateapi.v1.CredentialHeader.token_exchange:type_name -> substrate.ateapi.v1.TokenExchangeSource
-	35,  // 36: substrate.ateapi.v1.TokenExchangeSource.subject_actor_jwt:type_name -> substrate.ateapi.v1.ActorJwtSource
-	34,  // 37: substrate.ateapi.v1.TokenExchangeSource.additional_parameters:type_name -> substrate.ateapi.v1.FormEntry
+	30,  // 31: substrate.ateapi.v1.TlsPassthroughRule.ports:type_name -> substrate.ateapi.v1.Ports
+	31,  // 32: substrate.ateapi.v1.Ports.all:type_name -> substrate.ateapi.v1.AllPorts
+	33,  // 33: substrate.ateapi.v1.HttpRuleEffects.replace_headers:type_name -> substrate.ateapi.v1.CredentialHeader
+	36,  // 34: substrate.ateapi.v1.CredentialHeader.actor_jwt:type_name -> substrate.ateapi.v1.ActorJwtSource
+	34,  // 35: substrate.ateapi.v1.CredentialHeader.token_exchange:type_name -> substrate.ateapi.v1.TokenExchangeSource
+	36,  // 36: substrate.ateapi.v1.TokenExchangeSource.subject_actor_jwt:type_name -> substrate.ateapi.v1.ActorJwtSource
+	35,  // 37: substrate.ateapi.v1.TokenExchangeSource.additional_parameters:type_name -> substrate.ateapi.v1.FormEntry
 	5,   // 38: substrate.ateapi.v1.ActorStatus.state:type_name -> substrate.ateapi.v1.ActorState
-	38,  // 39: substrate.ateapi.v1.ActorStatus.worker_assignment:type_name -> substrate.ateapi.v1.WorkerAssignment
-	17,  // 40: substrate.ateapi.v1.ActorStatus.external_volumes:type_name -> substrate.ateapi.v1.ActorExternalVolume
-	37,  // 41: substrate.ateapi.v1.ActorStatus.crash:type_name -> substrate.ateapi.v1.ActorCrash
-	14,  // 42: substrate.ateapi.v1.ActorStatus.snapshots:type_name -> substrate.ateapi.v1.Snapshot
-	191, // 43: substrate.ateapi.v1.ActorCrash.crash_time:type_name -> google.protobuf.Timestamp
-	45,  // 44: substrate.ateapi.v1.WorkerAssignment.worker:type_name -> substrate.ateapi.v1.ObjectRef
-	147, // 45: substrate.ateapi.v1.WorkerAssignment.sandbox_runtime:type_name -> substrate.ateapi.v1.ActorSandboxRuntime
-	14,  // 46: substrate.ateapi.v1.TagStatus.snapshot:type_name -> substrate.ateapi.v1.Snapshot
-	16,  // 47: substrate.ateapi.v1.Tag.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
-	39,  // 48: substrate.ateapi.v1.Tag.status:type_name -> substrate.ateapi.v1.TagStatus
+	39,  // 39: substrate.ateapi.v1.ActorStatus.worker_assignment:type_name -> substrate.ateapi.v1.WorkerAssignment
+	18,  // 40: substrate.ateapi.v1.ActorStatus.external_volumes:type_name -> substrate.ateapi.v1.ActorExternalVolume
+	38,  // 41: substrate.ateapi.v1.ActorStatus.crash:type_name -> substrate.ateapi.v1.ActorCrash
+	15,  // 42: substrate.ateapi.v1.ActorStatus.snapshots:type_name -> substrate.ateapi.v1.Snapshot
+	192, // 43: substrate.ateapi.v1.ActorCrash.crash_time:type_name -> google.protobuf.Timestamp
+	46,  // 44: substrate.ateapi.v1.WorkerAssignment.worker:type_name -> substrate.ateapi.v1.ObjectRef
+	148, // 45: substrate.ateapi.v1.WorkerAssignment.sandbox_runtime:type_name -> substrate.ateapi.v1.ActorSandboxRuntime
+	15,  // 46: substrate.ateapi.v1.TagStatus.snapshot:type_name -> substrate.ateapi.v1.Snapshot
+	17,  // 47: substrate.ateapi.v1.Tag.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
+	40,  // 48: substrate.ateapi.v1.Tag.status:type_name -> substrate.ateapi.v1.TagStatus
 	3,   // 49: substrate.ateapi.v1.Tag.scope:type_name -> substrate.ateapi.v1.TagScope
-	45,  // 50: substrate.ateapi.v1.Tag.source_actor:type_name -> substrate.ateapi.v1.ObjectRef
-	16,  // 51: substrate.ateapi.v1.ExternalVolume.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
-	42,  // 52: substrate.ateapi.v1.ExternalVolume.status:type_name -> substrate.ateapi.v1.ExternalVolumeStatus
-	43,  // 53: substrate.ateapi.v1.ExternalVolumeStatus.csi:type_name -> substrate.ateapi.v1.CsiVolumeStatus
+	46,  // 50: substrate.ateapi.v1.Tag.source_actor:type_name -> substrate.ateapi.v1.ObjectRef
+	17,  // 51: substrate.ateapi.v1.ExternalVolume.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
+	43,  // 52: substrate.ateapi.v1.ExternalVolume.status:type_name -> substrate.ateapi.v1.ExternalVolumeStatus
+	44,  // 53: substrate.ateapi.v1.ExternalVolumeStatus.csi:type_name -> substrate.ateapi.v1.CsiVolumeStatus
 	6,   // 54: substrate.ateapi.v1.ExternalVolumeStatus.management_mode:type_name -> substrate.ateapi.v1.ExternalVolumeManagementMode
-	45,  // 55: substrate.ateapi.v1.ExternalVolumeStatus.owner_actor:type_name -> substrate.ateapi.v1.ObjectRef
-	185, // 56: substrate.ateapi.v1.CsiVolumeStatus.volume_context:type_name -> substrate.ateapi.v1.CsiVolumeStatus.VolumeContextEntry
-	16,  // 57: substrate.ateapi.v1.Atespace.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
-	16,  // 58: substrate.ateapi.v1.ActorTemplate.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
-	15,  // 59: substrate.ateapi.v1.ActorTemplate.worker_selector:type_name -> substrate.ateapi.v1.Selector
-	53,  // 60: substrate.ateapi.v1.ActorTemplate.containers:type_name -> substrate.ateapi.v1.Container
-	59,  // 61: substrate.ateapi.v1.ActorTemplate.volumes:type_name -> substrate.ateapi.v1.Volume
-	51,  // 62: substrate.ateapi.v1.ActorTemplate.snapshot_config:type_name -> substrate.ateapi.v1.SnapshotConfig
-	47,  // 63: substrate.ateapi.v1.ActorTemplate.resources:type_name -> substrate.ateapi.v1.ResourceRequirements
-	20,  // 64: substrate.ateapi.v1.ActorTemplate.golden_egress_policy:type_name -> substrate.ateapi.v1.EgressPolicyTemplate
-	50,  // 65: substrate.ateapi.v1.ActorTemplate.status:type_name -> substrate.ateapi.v1.ActorTemplateStatus
-	48,  // 66: substrate.ateapi.v1.ResourceRequirements.limits:type_name -> substrate.ateapi.v1.Resources
-	45,  // 67: substrate.ateapi.v1.GoldenSnapshotStatus.golden_tag:type_name -> substrate.ateapi.v1.ObjectRef
-	191, // 68: substrate.ateapi.v1.GoldenSnapshotStatus.snapshot_time:type_name -> google.protobuf.Timestamp
-	49,  // 69: substrate.ateapi.v1.ActorTemplateStatus.golden_snapshot_status:type_name -> substrate.ateapi.v1.GoldenSnapshotStatus
+	46,  // 55: substrate.ateapi.v1.ExternalVolumeStatus.owner_actor:type_name -> substrate.ateapi.v1.ObjectRef
+	186, // 56: substrate.ateapi.v1.CsiVolumeStatus.volume_context:type_name -> substrate.ateapi.v1.CsiVolumeStatus.VolumeContextEntry
+	17,  // 57: substrate.ateapi.v1.Atespace.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
+	17,  // 58: substrate.ateapi.v1.ActorTemplate.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
+	16,  // 59: substrate.ateapi.v1.ActorTemplate.worker_selector:type_name -> substrate.ateapi.v1.Selector
+	54,  // 60: substrate.ateapi.v1.ActorTemplate.containers:type_name -> substrate.ateapi.v1.Container
+	60,  // 61: substrate.ateapi.v1.ActorTemplate.volumes:type_name -> substrate.ateapi.v1.Volume
+	52,  // 62: substrate.ateapi.v1.ActorTemplate.snapshot_config:type_name -> substrate.ateapi.v1.SnapshotConfig
+	48,  // 63: substrate.ateapi.v1.ActorTemplate.resources:type_name -> substrate.ateapi.v1.ResourceRequirements
+	21,  // 64: substrate.ateapi.v1.ActorTemplate.golden_egress_policy:type_name -> substrate.ateapi.v1.EgressPolicyTemplate
+	51,  // 65: substrate.ateapi.v1.ActorTemplate.status:type_name -> substrate.ateapi.v1.ActorTemplateStatus
+	49,  // 66: substrate.ateapi.v1.ResourceRequirements.limits:type_name -> substrate.ateapi.v1.Resources
+	46,  // 67: substrate.ateapi.v1.GoldenSnapshotStatus.golden_tag:type_name -> substrate.ateapi.v1.ObjectRef
+	192, // 68: substrate.ateapi.v1.GoldenSnapshotStatus.snapshot_time:type_name -> google.protobuf.Timestamp
+	50,  // 69: substrate.ateapi.v1.ActorTemplateStatus.golden_snapshot_status:type_name -> substrate.ateapi.v1.GoldenSnapshotStatus
 	2,   // 70: substrate.ateapi.v1.SnapshotConfig.preferred_fidelity:type_name -> substrate.ateapi.v1.SnapshotFidelity
-	52,  // 71: substrate.ateapi.v1.SnapshotConfig.golden_snapshot_config:type_name -> substrate.ateapi.v1.GoldenSnapshotConfig
+	53,  // 71: substrate.ateapi.v1.SnapshotConfig.golden_snapshot_config:type_name -> substrate.ateapi.v1.GoldenSnapshotConfig
 	7,   // 72: substrate.ateapi.v1.GoldenSnapshotConfig.mode:type_name -> substrate.ateapi.v1.GoldenSnapshotMode
-	56,  // 73: substrate.ateapi.v1.Container.env:type_name -> substrate.ateapi.v1.EnvVar
-	57,  // 74: substrate.ateapi.v1.Container.wakeup_probe:type_name -> substrate.ateapi.v1.WakeupProbe
-	74,  // 75: substrate.ateapi.v1.Container.volume_mounts:type_name -> substrate.ateapi.v1.VolumeMount
-	54,  // 76: substrate.ateapi.v1.Container.security_context:type_name -> substrate.ateapi.v1.SecurityContext
-	47,  // 77: substrate.ateapi.v1.Container.resources:type_name -> substrate.ateapi.v1.ResourceRequirements
-	55,  // 78: substrate.ateapi.v1.SecurityContext.capabilities:type_name -> substrate.ateapi.v1.Capabilities
-	58,  // 79: substrate.ateapi.v1.WakeupProbe.http_get:type_name -> substrate.ateapi.v1.HttpGetAction
-	62,  // 80: substrate.ateapi.v1.Volume.durable_dir:type_name -> substrate.ateapi.v1.DurableDirVolumeSource
-	60,  // 81: substrate.ateapi.v1.Volume.external:type_name -> substrate.ateapi.v1.ExternalVolumeSource
-	69,  // 82: substrate.ateapi.v1.Volume.system_info:type_name -> substrate.ateapi.v1.SystemInfoVolumeSource
-	61,  // 83: substrate.ateapi.v1.Volume.image:type_name -> substrate.ateapi.v1.ImageVolumeSource
-	63,  // 84: substrate.ateapi.v1.ExternalVolumeSource.template:type_name -> substrate.ateapi.v1.ExternalVolumeTemplate
-	45,  // 85: substrate.ateapi.v1.ExternalVolumeTemplate.external_volume_class:type_name -> substrate.ateapi.v1.ObjectRef
-	16,  // 86: substrate.ateapi.v1.ExternalVolumeClass.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
-	65,  // 87: substrate.ateapi.v1.ExternalVolumeClass.csi:type_name -> substrate.ateapi.v1.CsiExternalVolumeClass
-	45,  // 88: substrate.ateapi.v1.CsiExternalVolumeClass.csi_driver:type_name -> substrate.ateapi.v1.ObjectRef
-	186, // 89: substrate.ateapi.v1.CsiExternalVolumeClass.parameters:type_name -> substrate.ateapi.v1.CsiExternalVolumeClass.ParametersEntry
-	16,  // 90: substrate.ateapi.v1.CsiDriver.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
-	67,  // 91: substrate.ateapi.v1.CsiDriver.controller_endpoint:type_name -> substrate.ateapi.v1.CsiDriverEndpoint
-	68,  // 92: substrate.ateapi.v1.CsiDriver.tls:type_name -> substrate.ateapi.v1.CsiDriverTlsConfig
-	70,  // 93: substrate.ateapi.v1.SystemInfoVolumeSource.data_sources:type_name -> substrate.ateapi.v1.SystemInfoDataSource
-	71,  // 94: substrate.ateapi.v1.SystemInfoDataSource.actor_metadata:type_name -> substrate.ateapi.v1.ActorMetadataDataSource
-	73,  // 95: substrate.ateapi.v1.SystemInfoDataSource.trust_bundle:type_name -> substrate.ateapi.v1.TrustBundleDataSource
-	72,  // 96: substrate.ateapi.v1.ActorMetadataDataSource.items:type_name -> substrate.ateapi.v1.ActorMetadataItem
-	8,   // 97: substrate.ateapi.v1.ActorMetadataItem.field:type_name -> substrate.ateapi.v1.ActorMetadataField
-	44,  // 98: substrate.ateapi.v1.CreateAtespaceRequest.atespace:type_name -> substrate.ateapi.v1.Atespace
-	45,  // 99: substrate.ateapi.v1.GetAtespaceRequest.atespace:type_name -> substrate.ateapi.v1.ObjectRef
-	125, // 100: substrate.ateapi.v1.ListAtespacesRequest.options:type_name -> substrate.ateapi.v1.ListOptions
-	44,  // 101: substrate.ateapi.v1.ListAtespacesResponse.atespaces:type_name -> substrate.ateapi.v1.Atespace
-	45,  // 102: substrate.ateapi.v1.DeleteAtespaceRequest.atespace:type_name -> substrate.ateapi.v1.ObjectRef
-	124, // 103: substrate.ateapi.v1.DeleteAtespaceRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
-	66,  // 104: substrate.ateapi.v1.CreateCsiDriverRequest.csi_driver:type_name -> substrate.ateapi.v1.CsiDriver
-	45,  // 105: substrate.ateapi.v1.GetCsiDriverRequest.csi_driver:type_name -> substrate.ateapi.v1.ObjectRef
-	125, // 106: substrate.ateapi.v1.ListCsiDriversRequest.options:type_name -> substrate.ateapi.v1.ListOptions
-	66,  // 107: substrate.ateapi.v1.ListCsiDriversResponse.csi_drivers:type_name -> substrate.ateapi.v1.CsiDriver
-	66,  // 108: substrate.ateapi.v1.UpdateCsiDriverRequest.csi_driver:type_name -> substrate.ateapi.v1.CsiDriver
-	45,  // 109: substrate.ateapi.v1.DeleteCsiDriverRequest.csi_driver:type_name -> substrate.ateapi.v1.ObjectRef
-	124, // 110: substrate.ateapi.v1.DeleteCsiDriverRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
-	64,  // 111: substrate.ateapi.v1.CreateExternalVolumeClassRequest.external_volume_class:type_name -> substrate.ateapi.v1.ExternalVolumeClass
-	45,  // 112: substrate.ateapi.v1.GetExternalVolumeClassRequest.external_volume_class:type_name -> substrate.ateapi.v1.ObjectRef
-	125, // 113: substrate.ateapi.v1.ListExternalVolumeClassesRequest.options:type_name -> substrate.ateapi.v1.ListOptions
-	64,  // 114: substrate.ateapi.v1.ListExternalVolumeClassesResponse.external_volume_classes:type_name -> substrate.ateapi.v1.ExternalVolumeClass
-	45,  // 115: substrate.ateapi.v1.DeleteExternalVolumeClassRequest.external_volume_class:type_name -> substrate.ateapi.v1.ObjectRef
-	124, // 116: substrate.ateapi.v1.DeleteExternalVolumeClassRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
-	46,  // 117: substrate.ateapi.v1.CreateActorTemplateRequest.actor_template:type_name -> substrate.ateapi.v1.ActorTemplate
-	45,  // 118: substrate.ateapi.v1.GetActorTemplateRequest.actor_template:type_name -> substrate.ateapi.v1.ObjectRef
-	125, // 119: substrate.ateapi.v1.ListActorTemplatesRequest.options:type_name -> substrate.ateapi.v1.ListOptions
-	46,  // 120: substrate.ateapi.v1.ListActorTemplatesResponse.actor_templates:type_name -> substrate.ateapi.v1.ActorTemplate
-	45,  // 121: substrate.ateapi.v1.DeleteActorTemplateRequest.actor_template:type_name -> substrate.ateapi.v1.ObjectRef
-	124, // 122: substrate.ateapi.v1.DeleteActorTemplateRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
-	45,  // 123: substrate.ateapi.v1.GetActorRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
-	18,  // 124: substrate.ateapi.v1.CreateActorRequest.actor:type_name -> substrate.ateapi.v1.Actor
-	18,  // 125: substrate.ateapi.v1.UpdateActorRequest.actor:type_name -> substrate.ateapi.v1.Actor
-	45,  // 126: substrate.ateapi.v1.SuspendActorRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
-	101, // 127: substrate.ateapi.v1.SuspendActorRequest.options:type_name -> substrate.ateapi.v1.SuspendOptions
-	18,  // 128: substrate.ateapi.v1.SuspendActorResponse.actor:type_name -> substrate.ateapi.v1.Actor
-	9,   // 129: substrate.ateapi.v1.SuspendOptions.mode:type_name -> substrate.ateapi.v1.DurabilityMode
-	45,  // 130: substrate.ateapi.v1.ResumeActorRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
-	187, // 131: substrate.ateapi.v1.ResumeActorRequest.options:type_name -> substrate.ateapi.v1.ResumeActorRequest.Options
-	18,  // 132: substrate.ateapi.v1.ResumeActorResponse.actor:type_name -> substrate.ateapi.v1.Actor
-	45,  // 133: substrate.ateapi.v1.RevertActorRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
-	188, // 134: substrate.ateapi.v1.RevertActorRequest.options:type_name -> substrate.ateapi.v1.RevertActorRequest.Options
-	18,  // 135: substrate.ateapi.v1.RevertActorResponse.actor:type_name -> substrate.ateapi.v1.Actor
-	45,  // 136: substrate.ateapi.v1.DeleteActorRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
-	124, // 137: substrate.ateapi.v1.DeleteActorRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
-	45,  // 138: substrate.ateapi.v1.GetActorEgressPolicyRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
-	45,  // 139: substrate.ateapi.v1.CreateActorEgressPolicyRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
-	19,  // 140: substrate.ateapi.v1.CreateActorEgressPolicyRequest.egress_policy:type_name -> substrate.ateapi.v1.EgressPolicy
-	45,  // 141: substrate.ateapi.v1.UpdateActorEgressPolicyRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
-	19,  // 142: substrate.ateapi.v1.UpdateActorEgressPolicyRequest.egress_policy:type_name -> substrate.ateapi.v1.EgressPolicy
-	45,  // 143: substrate.ateapi.v1.DeleteActorEgressPolicyRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
-	124, // 144: substrate.ateapi.v1.DeleteActorEgressPolicyRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
-	45,  // 145: substrate.ateapi.v1.GetTagRequest.tag:type_name -> substrate.ateapi.v1.ObjectRef
-	45,  // 146: substrate.ateapi.v1.MintActorJwtRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
-	191, // 147: substrate.ateapi.v1.MintActorJwtResponse.expire_time:type_name -> google.protobuf.Timestamp
-	45,  // 148: substrate.ateapi.v1.MintActorCertificateRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
-	189, // 149: substrate.ateapi.v1.MintActorCertificateRequest.options:type_name -> substrate.ateapi.v1.MintActorCertificateRequest.Options
-	125, // 150: substrate.ateapi.v1.ListTagsRequest.options:type_name -> substrate.ateapi.v1.ListOptions
-	40,  // 151: substrate.ateapi.v1.ListTagsResponse.tags:type_name -> substrate.ateapi.v1.Tag
-	40,  // 152: substrate.ateapi.v1.CreateTagRequest.tag:type_name -> substrate.ateapi.v1.Tag
-	40,  // 153: substrate.ateapi.v1.UpdateTagRequest.tag:type_name -> substrate.ateapi.v1.Tag
-	45,  // 154: substrate.ateapi.v1.DeleteTagRequest.tag:type_name -> substrate.ateapi.v1.ObjectRef
-	124, // 155: substrate.ateapi.v1.DeleteTagRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
-	45,  // 156: substrate.ateapi.v1.GetExternalVolumeRequest.external_volume:type_name -> substrate.ateapi.v1.ObjectRef
-	125, // 157: substrate.ateapi.v1.ListExternalVolumesRequest.options:type_name -> substrate.ateapi.v1.ListOptions
-	41,  // 158: substrate.ateapi.v1.ListExternalVolumesResponse.external_volumes:type_name -> substrate.ateapi.v1.ExternalVolume
-	45,  // 159: substrate.ateapi.v1.ListWorkerActorAssignmentsRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
-	125, // 160: substrate.ateapi.v1.ListWorkerActorAssignmentsRequest.options:type_name -> substrate.ateapi.v1.ListOptions
-	151, // 161: substrate.ateapi.v1.ListWorkerActorAssignmentsResponse.actor_assignments:type_name -> substrate.ateapi.v1.ActorAssignment
-	125, // 162: substrate.ateapi.v1.ListWorkersRequest.options:type_name -> substrate.ateapi.v1.ListOptions
-	142, // 163: substrate.ateapi.v1.ListWorkersResponse.workers:type_name -> substrate.ateapi.v1.Worker
-	45,  // 164: substrate.ateapi.v1.GetWorkerRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
-	142, // 165: substrate.ateapi.v1.CreateWorkerRequest.worker:type_name -> substrate.ateapi.v1.Worker
-	142, // 166: substrate.ateapi.v1.UpdateWorkerRequest.worker:type_name -> substrate.ateapi.v1.Worker
-	45,  // 167: substrate.ateapi.v1.DeleteWorkerRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
-	124, // 168: substrate.ateapi.v1.DeleteWorkerRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
-	45,  // 169: substrate.ateapi.v1.DrainWorkerRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
-	142, // 170: substrate.ateapi.v1.DrainWorkerResponse.worker:type_name -> substrate.ateapi.v1.Worker
-	45,  // 171: substrate.ateapi.v1.MarkWorkerAvailableRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
-	142, // 172: substrate.ateapi.v1.MarkWorkerAvailableResponse.worker:type_name -> substrate.ateapi.v1.Worker
-	45,  // 173: substrate.ateapi.v1.MarkWorkerUnavailableRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
-	142, // 174: substrate.ateapi.v1.MarkWorkerUnavailableResponse.worker:type_name -> substrate.ateapi.v1.Worker
-	125, // 175: substrate.ateapi.v1.ListActorsRequest.options:type_name -> substrate.ateapi.v1.ListOptions
-	18,  // 176: substrate.ateapi.v1.ListActorsResponse.actors:type_name -> substrate.ateapi.v1.Actor
-	16,  // 177: substrate.ateapi.v1.Worker.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
-	190, // 178: substrate.ateapi.v1.Worker.labels:type_name -> substrate.ateapi.v1.Worker.LabelsEntry
-	143, // 179: substrate.ateapi.v1.Worker.status:type_name -> substrate.ateapi.v1.WorkerStatus
-	10,  // 180: substrate.ateapi.v1.WorkerStatus.state:type_name -> substrate.ateapi.v1.WorkerState
-	150, // 181: substrate.ateapi.v1.WorkerStatus.capacity:type_name -> substrate.ateapi.v1.WorkerResources
-	150, // 182: substrate.ateapi.v1.WorkerStatus.allocated:type_name -> substrate.ateapi.v1.WorkerResources
-	144, // 183: substrate.ateapi.v1.WorkerStatus.sandbox_classes:type_name -> substrate.ateapi.v1.WorkerSandboxClass
-	145, // 184: substrate.ateapi.v1.WorkerSandboxClass.default_runtime:type_name -> substrate.ateapi.v1.WorkerSandboxRuntime
-	145, // 185: substrate.ateapi.v1.WorkerSandboxClass.restorable_runtimes:type_name -> substrate.ateapi.v1.WorkerSandboxRuntime
-	148, // 186: substrate.ateapi.v1.WorkerSandboxRuntime.version:type_name -> substrate.ateapi.v1.VersionedSandboxCompat
-	146, // 187: substrate.ateapi.v1.WorkerSandboxRuntime.actor_overhead:type_name -> substrate.ateapi.v1.RuntimeOverhead
-	148, // 188: substrate.ateapi.v1.ActorSandboxRuntime.version:type_name -> substrate.ateapi.v1.VersionedSandboxCompat
-	149, // 189: substrate.ateapi.v1.VersionedSandboxCompat.attributes:type_name -> substrate.ateapi.v1.AttributeEntry
-	16,  // 190: substrate.ateapi.v1.ActorAssignment.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
-	45,  // 191: substrate.ateapi.v1.ActorAssignment.actor:type_name -> substrate.ateapi.v1.ObjectRef
-	48,  // 192: substrate.ateapi.v1.ActorAssignment.resources:type_name -> substrate.ateapi.v1.Resources
-	45,  // 193: substrate.ateapi.v1.AcquireWorkerEpochRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
-	45,  // 194: substrate.ateapi.v1.RegisterWorkerRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
-	150, // 195: substrate.ateapi.v1.RegisterWorkerRequest.capacity:type_name -> substrate.ateapi.v1.WorkerResources
-	142, // 196: substrate.ateapi.v1.RegisterWorkerResponse.worker:type_name -> substrate.ateapi.v1.Worker
-	45,  // 197: substrate.ateapi.v1.SetWorkerSandboxRuntimesRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
-	144, // 198: substrate.ateapi.v1.SetWorkerSandboxRuntimesRequest.sandbox_classes:type_name -> substrate.ateapi.v1.WorkerSandboxClass
-	142, // 199: substrate.ateapi.v1.SetWorkerSandboxRuntimesResponse.worker:type_name -> substrate.ateapi.v1.Worker
-	45,  // 200: substrate.ateapi.v1.MintWorkerActorCertificateRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
-	45,  // 201: substrate.ateapi.v1.MintWorkerActorCertificateRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
-	45,  // 202: substrate.ateapi.v1.MintWorkerActorJwtRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
-	191, // 203: substrate.ateapi.v1.MintWorkerActorJwtResponse.expire_time:type_name -> google.protobuf.Timestamp
-	45,  // 204: substrate.ateapi.v1.RequestActorSuspendRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
-	45,  // 205: substrate.ateapi.v1.RequestActorSuspendRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
-	18,  // 206: substrate.ateapi.v1.RequestActorSuspendResponse.actor:type_name -> substrate.ateapi.v1.Actor
-	45,  // 207: substrate.ateapi.v1.ReportActorCrashedRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
-	45,  // 208: substrate.ateapi.v1.ReportActorCrashedRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
-	18,  // 209: substrate.ateapi.v1.ReportActorCrashedResponse.actor:type_name -> substrate.ateapi.v1.Actor
-	45,  // 210: substrate.ateapi.v1.ReportActorSnapshotStateRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
-	168, // 211: substrate.ateapi.v1.ReportActorSnapshotStateRequest.state:type_name -> substrate.ateapi.v1.ActorSnapshotState
-	169, // 212: substrate.ateapi.v1.ActorSnapshotState.latest_local:type_name -> substrate.ateapi.v1.SnapshotReport
-	169, // 213: substrate.ateapi.v1.ActorSnapshotState.uploading:type_name -> substrate.ateapi.v1.SnapshotReport
-	169, // 214: substrate.ateapi.v1.ActorSnapshotState.latest_durable:type_name -> substrate.ateapi.v1.SnapshotReport
-	191, // 215: substrate.ateapi.v1.ActorSnapshotState.upload_due_time:type_name -> google.protobuf.Timestamp
-	2,   // 216: substrate.ateapi.v1.SnapshotReport.fidelity:type_name -> substrate.ateapi.v1.SnapshotFidelity
-	12,  // 217: substrate.ateapi.v1.SnapshotReport.object:type_name -> substrate.ateapi.v1.ObjectSnapshot
-	191, // 218: substrate.ateapi.v1.SnapshotReport.local_commit_time:type_name -> google.protobuf.Timestamp
-	191, // 219: substrate.ateapi.v1.SnapshotReport.durable_complete_time:type_name -> google.protobuf.Timestamp
-	16,  // 220: substrate.ateapi.v1.AccessPolicy.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
-	171, // 221: substrate.ateapi.v1.AccessPolicy.bindings:type_name -> substrate.ateapi.v1.Binding
-	170, // 222: substrate.ateapi.v1.CreateGlobalAccessPolicyRequest.access_policy:type_name -> substrate.ateapi.v1.AccessPolicy
-	170, // 223: substrate.ateapi.v1.UpdateGlobalAccessPolicyRequest.access_policy:type_name -> substrate.ateapi.v1.AccessPolicy
-	45,  // 224: substrate.ateapi.v1.GetAtespaceAccessPolicyRequest.atespace:type_name -> substrate.ateapi.v1.ObjectRef
-	45,  // 225: substrate.ateapi.v1.CreateAtespaceAccessPolicyRequest.atespace:type_name -> substrate.ateapi.v1.ObjectRef
-	170, // 226: substrate.ateapi.v1.CreateAtespaceAccessPolicyRequest.access_policy:type_name -> substrate.ateapi.v1.AccessPolicy
-	45,  // 227: substrate.ateapi.v1.UpdateAtespaceAccessPolicyRequest.atespace:type_name -> substrate.ateapi.v1.ObjectRef
-	170, // 228: substrate.ateapi.v1.UpdateAtespaceAccessPolicyRequest.access_policy:type_name -> substrate.ateapi.v1.AccessPolicy
-	45,  // 229: substrate.ateapi.v1.DeleteAtespaceAccessPolicyRequest.atespace:type_name -> substrate.ateapi.v1.ObjectRef
-	124, // 230: substrate.ateapi.v1.DeleteAtespaceAccessPolicyRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
-	11,  // 231: substrate.ateapi.v1.ResourceAnnotation.scope:type_name -> substrate.ateapi.v1.Scope
-	181, // 232: substrate.ateapi.v1.MethodAnnotation.preview_gate:type_name -> substrate.ateapi.v1.MethodPreviewGate
-	183, // 233: substrate.ateapi.v1.FieldAnnotation.preview_gate:type_name -> substrate.ateapi.v1.FieldPreviewGate
-	192, // 234: substrate.ateapi.v1.resource:extendee -> google.protobuf.MessageOptions
-	193, // 235: substrate.ateapi.v1.method:extendee -> google.protobuf.MethodOptions
-	194, // 236: substrate.ateapi.v1.field:extendee -> google.protobuf.FieldOptions
-	179, // 237: substrate.ateapi.v1.resource:type_name -> substrate.ateapi.v1.ResourceAnnotation
-	180, // 238: substrate.ateapi.v1.method:type_name -> substrate.ateapi.v1.MethodAnnotation
-	182, // 239: substrate.ateapi.v1.field:type_name -> substrate.ateapi.v1.FieldAnnotation
-	96,  // 240: substrate.ateapi.v1.Control.GetActor:input_type -> substrate.ateapi.v1.GetActorRequest
-	97,  // 241: substrate.ateapi.v1.Control.CreateActor:input_type -> substrate.ateapi.v1.CreateActorRequest
-	98,  // 242: substrate.ateapi.v1.Control.UpdateActor:input_type -> substrate.ateapi.v1.UpdateActorRequest
-	99,  // 243: substrate.ateapi.v1.Control.SuspendActor:input_type -> substrate.ateapi.v1.SuspendActorRequest
-	102, // 244: substrate.ateapi.v1.Control.ResumeActor:input_type -> substrate.ateapi.v1.ResumeActorRequest
-	104, // 245: substrate.ateapi.v1.Control.RevertActor:input_type -> substrate.ateapi.v1.RevertActorRequest
-	106, // 246: substrate.ateapi.v1.Control.DeleteActor:input_type -> substrate.ateapi.v1.DeleteActorRequest
-	107, // 247: substrate.ateapi.v1.Control.GetActorEgressPolicy:input_type -> substrate.ateapi.v1.GetActorEgressPolicyRequest
-	108, // 248: substrate.ateapi.v1.Control.CreateActorEgressPolicy:input_type -> substrate.ateapi.v1.CreateActorEgressPolicyRequest
-	109, // 249: substrate.ateapi.v1.Control.UpdateActorEgressPolicy:input_type -> substrate.ateapi.v1.UpdateActorEgressPolicyRequest
-	110, // 250: substrate.ateapi.v1.Control.DeleteActorEgressPolicy:input_type -> substrate.ateapi.v1.DeleteActorEgressPolicyRequest
-	112, // 251: substrate.ateapi.v1.Control.MintActorJwt:input_type -> substrate.ateapi.v1.MintActorJwtRequest
-	114, // 252: substrate.ateapi.v1.Control.MintActorCertificate:input_type -> substrate.ateapi.v1.MintActorCertificateRequest
-	118, // 253: substrate.ateapi.v1.Control.CreateTag:input_type -> substrate.ateapi.v1.CreateTagRequest
-	111, // 254: substrate.ateapi.v1.Control.GetTag:input_type -> substrate.ateapi.v1.GetTagRequest
-	116, // 255: substrate.ateapi.v1.Control.ListTags:input_type -> substrate.ateapi.v1.ListTagsRequest
-	119, // 256: substrate.ateapi.v1.Control.UpdateTag:input_type -> substrate.ateapi.v1.UpdateTagRequest
-	120, // 257: substrate.ateapi.v1.Control.DeleteTag:input_type -> substrate.ateapi.v1.DeleteTagRequest
-	121, // 258: substrate.ateapi.v1.Control.GetExternalVolume:input_type -> substrate.ateapi.v1.GetExternalVolumeRequest
-	122, // 259: substrate.ateapi.v1.Control.ListExternalVolumes:input_type -> substrate.ateapi.v1.ListExternalVolumesRequest
-	128, // 260: substrate.ateapi.v1.Control.ListWorkers:input_type -> substrate.ateapi.v1.ListWorkersRequest
-	130, // 261: substrate.ateapi.v1.Control.GetWorker:input_type -> substrate.ateapi.v1.GetWorkerRequest
-	131, // 262: substrate.ateapi.v1.Control.CreateWorker:input_type -> substrate.ateapi.v1.CreateWorkerRequest
-	132, // 263: substrate.ateapi.v1.Control.UpdateWorker:input_type -> substrate.ateapi.v1.UpdateWorkerRequest
-	133, // 264: substrate.ateapi.v1.Control.DeleteWorker:input_type -> substrate.ateapi.v1.DeleteWorkerRequest
-	134, // 265: substrate.ateapi.v1.Control.DrainWorker:input_type -> substrate.ateapi.v1.DrainWorkerRequest
-	136, // 266: substrate.ateapi.v1.Control.MarkWorkerAvailable:input_type -> substrate.ateapi.v1.MarkWorkerAvailableRequest
-	138, // 267: substrate.ateapi.v1.Control.MarkWorkerUnavailable:input_type -> substrate.ateapi.v1.MarkWorkerUnavailableRequest
-	126, // 268: substrate.ateapi.v1.Control.ListWorkerActorAssignments:input_type -> substrate.ateapi.v1.ListWorkerActorAssignmentsRequest
-	140, // 269: substrate.ateapi.v1.Control.ListActors:input_type -> substrate.ateapi.v1.ListActorsRequest
-	75,  // 270: substrate.ateapi.v1.Control.CreateAtespace:input_type -> substrate.ateapi.v1.CreateAtespaceRequest
-	76,  // 271: substrate.ateapi.v1.Control.GetAtespace:input_type -> substrate.ateapi.v1.GetAtespaceRequest
-	77,  // 272: substrate.ateapi.v1.Control.ListAtespaces:input_type -> substrate.ateapi.v1.ListAtespacesRequest
-	79,  // 273: substrate.ateapi.v1.Control.DeleteAtespace:input_type -> substrate.ateapi.v1.DeleteAtespaceRequest
-	80,  // 274: substrate.ateapi.v1.Control.CreateCsiDriver:input_type -> substrate.ateapi.v1.CreateCsiDriverRequest
-	81,  // 275: substrate.ateapi.v1.Control.GetCsiDriver:input_type -> substrate.ateapi.v1.GetCsiDriverRequest
-	82,  // 276: substrate.ateapi.v1.Control.ListCsiDrivers:input_type -> substrate.ateapi.v1.ListCsiDriversRequest
-	84,  // 277: substrate.ateapi.v1.Control.UpdateCsiDriver:input_type -> substrate.ateapi.v1.UpdateCsiDriverRequest
-	85,  // 278: substrate.ateapi.v1.Control.DeleteCsiDriver:input_type -> substrate.ateapi.v1.DeleteCsiDriverRequest
-	86,  // 279: substrate.ateapi.v1.Control.CreateExternalVolumeClass:input_type -> substrate.ateapi.v1.CreateExternalVolumeClassRequest
-	87,  // 280: substrate.ateapi.v1.Control.GetExternalVolumeClass:input_type -> substrate.ateapi.v1.GetExternalVolumeClassRequest
-	88,  // 281: substrate.ateapi.v1.Control.ListExternalVolumeClasses:input_type -> substrate.ateapi.v1.ListExternalVolumeClassesRequest
-	90,  // 282: substrate.ateapi.v1.Control.DeleteExternalVolumeClass:input_type -> substrate.ateapi.v1.DeleteExternalVolumeClassRequest
-	91,  // 283: substrate.ateapi.v1.Control.CreateActorTemplate:input_type -> substrate.ateapi.v1.CreateActorTemplateRequest
-	92,  // 284: substrate.ateapi.v1.Control.GetActorTemplate:input_type -> substrate.ateapi.v1.GetActorTemplateRequest
-	93,  // 285: substrate.ateapi.v1.Control.ListActorTemplates:input_type -> substrate.ateapi.v1.ListActorTemplatesRequest
-	95,  // 286: substrate.ateapi.v1.Control.DeleteActorTemplate:input_type -> substrate.ateapi.v1.DeleteActorTemplateRequest
-	172, // 287: substrate.ateapi.v1.Control.GetGlobalAccessPolicy:input_type -> substrate.ateapi.v1.GetGlobalAccessPolicyRequest
-	173, // 288: substrate.ateapi.v1.Control.CreateGlobalAccessPolicy:input_type -> substrate.ateapi.v1.CreateGlobalAccessPolicyRequest
-	174, // 289: substrate.ateapi.v1.Control.UpdateGlobalAccessPolicy:input_type -> substrate.ateapi.v1.UpdateGlobalAccessPolicyRequest
-	175, // 290: substrate.ateapi.v1.Control.GetAtespaceAccessPolicy:input_type -> substrate.ateapi.v1.GetAtespaceAccessPolicyRequest
-	176, // 291: substrate.ateapi.v1.Control.CreateAtespaceAccessPolicy:input_type -> substrate.ateapi.v1.CreateAtespaceAccessPolicyRequest
-	177, // 292: substrate.ateapi.v1.Control.UpdateAtespaceAccessPolicy:input_type -> substrate.ateapi.v1.UpdateAtespaceAccessPolicyRequest
-	178, // 293: substrate.ateapi.v1.Control.DeleteAtespaceAccessPolicy:input_type -> substrate.ateapi.v1.DeleteAtespaceAccessPolicyRequest
-	152, // 294: substrate.ateapi.v1.WorkerService.AcquireWorkerEpoch:input_type -> substrate.ateapi.v1.AcquireWorkerEpochRequest
-	154, // 295: substrate.ateapi.v1.WorkerService.RegisterWorker:input_type -> substrate.ateapi.v1.RegisterWorkerRequest
-	156, // 296: substrate.ateapi.v1.WorkerService.SetWorkerSandboxRuntimes:input_type -> substrate.ateapi.v1.SetWorkerSandboxRuntimesRequest
-	158, // 297: substrate.ateapi.v1.WorkerService.MintWorkerActorCertificate:input_type -> substrate.ateapi.v1.MintWorkerActorCertificateRequest
-	160, // 298: substrate.ateapi.v1.WorkerService.MintWorkerActorJwt:input_type -> substrate.ateapi.v1.MintWorkerActorJwtRequest
-	162, // 299: substrate.ateapi.v1.WorkerService.RequestActorSuspend:input_type -> substrate.ateapi.v1.RequestActorSuspendRequest
-	166, // 300: substrate.ateapi.v1.WorkerService.ReportActorSnapshotState:input_type -> substrate.ateapi.v1.ReportActorSnapshotStateRequest
-	164, // 301: substrate.ateapi.v1.WorkerService.ReportActorCrashed:input_type -> substrate.ateapi.v1.ReportActorCrashedRequest
-	18,  // 302: substrate.ateapi.v1.Control.GetActor:output_type -> substrate.ateapi.v1.Actor
-	18,  // 303: substrate.ateapi.v1.Control.CreateActor:output_type -> substrate.ateapi.v1.Actor
-	18,  // 304: substrate.ateapi.v1.Control.UpdateActor:output_type -> substrate.ateapi.v1.Actor
-	100, // 305: substrate.ateapi.v1.Control.SuspendActor:output_type -> substrate.ateapi.v1.SuspendActorResponse
-	103, // 306: substrate.ateapi.v1.Control.ResumeActor:output_type -> substrate.ateapi.v1.ResumeActorResponse
-	105, // 307: substrate.ateapi.v1.Control.RevertActor:output_type -> substrate.ateapi.v1.RevertActorResponse
-	18,  // 308: substrate.ateapi.v1.Control.DeleteActor:output_type -> substrate.ateapi.v1.Actor
-	19,  // 309: substrate.ateapi.v1.Control.GetActorEgressPolicy:output_type -> substrate.ateapi.v1.EgressPolicy
-	19,  // 310: substrate.ateapi.v1.Control.CreateActorEgressPolicy:output_type -> substrate.ateapi.v1.EgressPolicy
-	19,  // 311: substrate.ateapi.v1.Control.UpdateActorEgressPolicy:output_type -> substrate.ateapi.v1.EgressPolicy
-	19,  // 312: substrate.ateapi.v1.Control.DeleteActorEgressPolicy:output_type -> substrate.ateapi.v1.EgressPolicy
-	113, // 313: substrate.ateapi.v1.Control.MintActorJwt:output_type -> substrate.ateapi.v1.MintActorJwtResponse
-	115, // 314: substrate.ateapi.v1.Control.MintActorCertificate:output_type -> substrate.ateapi.v1.MintActorCertificateResponse
-	40,  // 315: substrate.ateapi.v1.Control.CreateTag:output_type -> substrate.ateapi.v1.Tag
-	40,  // 316: substrate.ateapi.v1.Control.GetTag:output_type -> substrate.ateapi.v1.Tag
-	117, // 317: substrate.ateapi.v1.Control.ListTags:output_type -> substrate.ateapi.v1.ListTagsResponse
-	40,  // 318: substrate.ateapi.v1.Control.UpdateTag:output_type -> substrate.ateapi.v1.Tag
-	40,  // 319: substrate.ateapi.v1.Control.DeleteTag:output_type -> substrate.ateapi.v1.Tag
-	41,  // 320: substrate.ateapi.v1.Control.GetExternalVolume:output_type -> substrate.ateapi.v1.ExternalVolume
-	123, // 321: substrate.ateapi.v1.Control.ListExternalVolumes:output_type -> substrate.ateapi.v1.ListExternalVolumesResponse
-	129, // 322: substrate.ateapi.v1.Control.ListWorkers:output_type -> substrate.ateapi.v1.ListWorkersResponse
-	142, // 323: substrate.ateapi.v1.Control.GetWorker:output_type -> substrate.ateapi.v1.Worker
-	142, // 324: substrate.ateapi.v1.Control.CreateWorker:output_type -> substrate.ateapi.v1.Worker
-	142, // 325: substrate.ateapi.v1.Control.UpdateWorker:output_type -> substrate.ateapi.v1.Worker
-	142, // 326: substrate.ateapi.v1.Control.DeleteWorker:output_type -> substrate.ateapi.v1.Worker
-	135, // 327: substrate.ateapi.v1.Control.DrainWorker:output_type -> substrate.ateapi.v1.DrainWorkerResponse
-	137, // 328: substrate.ateapi.v1.Control.MarkWorkerAvailable:output_type -> substrate.ateapi.v1.MarkWorkerAvailableResponse
-	139, // 329: substrate.ateapi.v1.Control.MarkWorkerUnavailable:output_type -> substrate.ateapi.v1.MarkWorkerUnavailableResponse
-	127, // 330: substrate.ateapi.v1.Control.ListWorkerActorAssignments:output_type -> substrate.ateapi.v1.ListWorkerActorAssignmentsResponse
-	141, // 331: substrate.ateapi.v1.Control.ListActors:output_type -> substrate.ateapi.v1.ListActorsResponse
-	44,  // 332: substrate.ateapi.v1.Control.CreateAtespace:output_type -> substrate.ateapi.v1.Atespace
-	44,  // 333: substrate.ateapi.v1.Control.GetAtespace:output_type -> substrate.ateapi.v1.Atespace
-	78,  // 334: substrate.ateapi.v1.Control.ListAtespaces:output_type -> substrate.ateapi.v1.ListAtespacesResponse
-	44,  // 335: substrate.ateapi.v1.Control.DeleteAtespace:output_type -> substrate.ateapi.v1.Atespace
-	66,  // 336: substrate.ateapi.v1.Control.CreateCsiDriver:output_type -> substrate.ateapi.v1.CsiDriver
-	66,  // 337: substrate.ateapi.v1.Control.GetCsiDriver:output_type -> substrate.ateapi.v1.CsiDriver
-	83,  // 338: substrate.ateapi.v1.Control.ListCsiDrivers:output_type -> substrate.ateapi.v1.ListCsiDriversResponse
-	66,  // 339: substrate.ateapi.v1.Control.UpdateCsiDriver:output_type -> substrate.ateapi.v1.CsiDriver
-	66,  // 340: substrate.ateapi.v1.Control.DeleteCsiDriver:output_type -> substrate.ateapi.v1.CsiDriver
-	64,  // 341: substrate.ateapi.v1.Control.CreateExternalVolumeClass:output_type -> substrate.ateapi.v1.ExternalVolumeClass
-	64,  // 342: substrate.ateapi.v1.Control.GetExternalVolumeClass:output_type -> substrate.ateapi.v1.ExternalVolumeClass
-	89,  // 343: substrate.ateapi.v1.Control.ListExternalVolumeClasses:output_type -> substrate.ateapi.v1.ListExternalVolumeClassesResponse
-	64,  // 344: substrate.ateapi.v1.Control.DeleteExternalVolumeClass:output_type -> substrate.ateapi.v1.ExternalVolumeClass
-	46,  // 345: substrate.ateapi.v1.Control.CreateActorTemplate:output_type -> substrate.ateapi.v1.ActorTemplate
-	46,  // 346: substrate.ateapi.v1.Control.GetActorTemplate:output_type -> substrate.ateapi.v1.ActorTemplate
-	94,  // 347: substrate.ateapi.v1.Control.ListActorTemplates:output_type -> substrate.ateapi.v1.ListActorTemplatesResponse
-	46,  // 348: substrate.ateapi.v1.Control.DeleteActorTemplate:output_type -> substrate.ateapi.v1.ActorTemplate
-	170, // 349: substrate.ateapi.v1.Control.GetGlobalAccessPolicy:output_type -> substrate.ateapi.v1.AccessPolicy
-	170, // 350: substrate.ateapi.v1.Control.CreateGlobalAccessPolicy:output_type -> substrate.ateapi.v1.AccessPolicy
-	170, // 351: substrate.ateapi.v1.Control.UpdateGlobalAccessPolicy:output_type -> substrate.ateapi.v1.AccessPolicy
-	170, // 352: substrate.ateapi.v1.Control.GetAtespaceAccessPolicy:output_type -> substrate.ateapi.v1.AccessPolicy
-	170, // 353: substrate.ateapi.v1.Control.CreateAtespaceAccessPolicy:output_type -> substrate.ateapi.v1.AccessPolicy
-	170, // 354: substrate.ateapi.v1.Control.UpdateAtespaceAccessPolicy:output_type -> substrate.ateapi.v1.AccessPolicy
-	170, // 355: substrate.ateapi.v1.Control.DeleteAtespaceAccessPolicy:output_type -> substrate.ateapi.v1.AccessPolicy
-	153, // 356: substrate.ateapi.v1.WorkerService.AcquireWorkerEpoch:output_type -> substrate.ateapi.v1.AcquireWorkerEpochResponse
-	155, // 357: substrate.ateapi.v1.WorkerService.RegisterWorker:output_type -> substrate.ateapi.v1.RegisterWorkerResponse
-	157, // 358: substrate.ateapi.v1.WorkerService.SetWorkerSandboxRuntimes:output_type -> substrate.ateapi.v1.SetWorkerSandboxRuntimesResponse
-	159, // 359: substrate.ateapi.v1.WorkerService.MintWorkerActorCertificate:output_type -> substrate.ateapi.v1.MintWorkerActorCertificateResponse
-	161, // 360: substrate.ateapi.v1.WorkerService.MintWorkerActorJwt:output_type -> substrate.ateapi.v1.MintWorkerActorJwtResponse
-	163, // 361: substrate.ateapi.v1.WorkerService.RequestActorSuspend:output_type -> substrate.ateapi.v1.RequestActorSuspendResponse
-	167, // 362: substrate.ateapi.v1.WorkerService.ReportActorSnapshotState:output_type -> substrate.ateapi.v1.ReportActorSnapshotStateResponse
-	165, // 363: substrate.ateapi.v1.WorkerService.ReportActorCrashed:output_type -> substrate.ateapi.v1.ReportActorCrashedResponse
-	302, // [302:364] is the sub-list for method output_type
-	240, // [240:302] is the sub-list for method input_type
-	237, // [237:240] is the sub-list for extension type_name
-	234, // [234:237] is the sub-list for extension extendee
-	0,   // [0:234] is the sub-list for field type_name
+	57,  // 73: substrate.ateapi.v1.Container.env:type_name -> substrate.ateapi.v1.EnvVar
+	58,  // 74: substrate.ateapi.v1.Container.wakeup_probe:type_name -> substrate.ateapi.v1.WakeupProbe
+	75,  // 75: substrate.ateapi.v1.Container.volume_mounts:type_name -> substrate.ateapi.v1.VolumeMount
+	55,  // 76: substrate.ateapi.v1.Container.security_context:type_name -> substrate.ateapi.v1.SecurityContext
+	48,  // 77: substrate.ateapi.v1.Container.resources:type_name -> substrate.ateapi.v1.ResourceRequirements
+	56,  // 78: substrate.ateapi.v1.SecurityContext.capabilities:type_name -> substrate.ateapi.v1.Capabilities
+	59,  // 79: substrate.ateapi.v1.WakeupProbe.http_get:type_name -> substrate.ateapi.v1.HttpGetAction
+	63,  // 80: substrate.ateapi.v1.Volume.durable_dir:type_name -> substrate.ateapi.v1.DurableDirVolumeSource
+	61,  // 81: substrate.ateapi.v1.Volume.external:type_name -> substrate.ateapi.v1.ExternalVolumeSource
+	70,  // 82: substrate.ateapi.v1.Volume.system_info:type_name -> substrate.ateapi.v1.SystemInfoVolumeSource
+	62,  // 83: substrate.ateapi.v1.Volume.image:type_name -> substrate.ateapi.v1.ImageVolumeSource
+	64,  // 84: substrate.ateapi.v1.ExternalVolumeSource.template:type_name -> substrate.ateapi.v1.ExternalVolumeTemplate
+	46,  // 85: substrate.ateapi.v1.ExternalVolumeTemplate.external_volume_class:type_name -> substrate.ateapi.v1.ObjectRef
+	17,  // 86: substrate.ateapi.v1.ExternalVolumeClass.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
+	66,  // 87: substrate.ateapi.v1.ExternalVolumeClass.csi:type_name -> substrate.ateapi.v1.CsiExternalVolumeClass
+	46,  // 88: substrate.ateapi.v1.CsiExternalVolumeClass.csi_driver:type_name -> substrate.ateapi.v1.ObjectRef
+	187, // 89: substrate.ateapi.v1.CsiExternalVolumeClass.parameters:type_name -> substrate.ateapi.v1.CsiExternalVolumeClass.ParametersEntry
+	17,  // 90: substrate.ateapi.v1.CsiDriver.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
+	68,  // 91: substrate.ateapi.v1.CsiDriver.controller_endpoint:type_name -> substrate.ateapi.v1.CsiDriverEndpoint
+	69,  // 92: substrate.ateapi.v1.CsiDriver.tls:type_name -> substrate.ateapi.v1.CsiDriverTlsConfig
+	8,   // 93: substrate.ateapi.v1.CsiDriver.volume_group_policy:type_name -> substrate.ateapi.v1.CsiDriverVolumeGroupPolicy
+	71,  // 94: substrate.ateapi.v1.SystemInfoVolumeSource.data_sources:type_name -> substrate.ateapi.v1.SystemInfoDataSource
+	72,  // 95: substrate.ateapi.v1.SystemInfoDataSource.actor_metadata:type_name -> substrate.ateapi.v1.ActorMetadataDataSource
+	74,  // 96: substrate.ateapi.v1.SystemInfoDataSource.trust_bundle:type_name -> substrate.ateapi.v1.TrustBundleDataSource
+	73,  // 97: substrate.ateapi.v1.ActorMetadataDataSource.items:type_name -> substrate.ateapi.v1.ActorMetadataItem
+	9,   // 98: substrate.ateapi.v1.ActorMetadataItem.field:type_name -> substrate.ateapi.v1.ActorMetadataField
+	45,  // 99: substrate.ateapi.v1.CreateAtespaceRequest.atespace:type_name -> substrate.ateapi.v1.Atespace
+	46,  // 100: substrate.ateapi.v1.GetAtespaceRequest.atespace:type_name -> substrate.ateapi.v1.ObjectRef
+	126, // 101: substrate.ateapi.v1.ListAtespacesRequest.options:type_name -> substrate.ateapi.v1.ListOptions
+	45,  // 102: substrate.ateapi.v1.ListAtespacesResponse.atespaces:type_name -> substrate.ateapi.v1.Atespace
+	46,  // 103: substrate.ateapi.v1.DeleteAtespaceRequest.atespace:type_name -> substrate.ateapi.v1.ObjectRef
+	125, // 104: substrate.ateapi.v1.DeleteAtespaceRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
+	67,  // 105: substrate.ateapi.v1.CreateCsiDriverRequest.csi_driver:type_name -> substrate.ateapi.v1.CsiDriver
+	46,  // 106: substrate.ateapi.v1.GetCsiDriverRequest.csi_driver:type_name -> substrate.ateapi.v1.ObjectRef
+	126, // 107: substrate.ateapi.v1.ListCsiDriversRequest.options:type_name -> substrate.ateapi.v1.ListOptions
+	67,  // 108: substrate.ateapi.v1.ListCsiDriversResponse.csi_drivers:type_name -> substrate.ateapi.v1.CsiDriver
+	67,  // 109: substrate.ateapi.v1.UpdateCsiDriverRequest.csi_driver:type_name -> substrate.ateapi.v1.CsiDriver
+	46,  // 110: substrate.ateapi.v1.DeleteCsiDriverRequest.csi_driver:type_name -> substrate.ateapi.v1.ObjectRef
+	125, // 111: substrate.ateapi.v1.DeleteCsiDriverRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
+	65,  // 112: substrate.ateapi.v1.CreateExternalVolumeClassRequest.external_volume_class:type_name -> substrate.ateapi.v1.ExternalVolumeClass
+	46,  // 113: substrate.ateapi.v1.GetExternalVolumeClassRequest.external_volume_class:type_name -> substrate.ateapi.v1.ObjectRef
+	126, // 114: substrate.ateapi.v1.ListExternalVolumeClassesRequest.options:type_name -> substrate.ateapi.v1.ListOptions
+	65,  // 115: substrate.ateapi.v1.ListExternalVolumeClassesResponse.external_volume_classes:type_name -> substrate.ateapi.v1.ExternalVolumeClass
+	46,  // 116: substrate.ateapi.v1.DeleteExternalVolumeClassRequest.external_volume_class:type_name -> substrate.ateapi.v1.ObjectRef
+	125, // 117: substrate.ateapi.v1.DeleteExternalVolumeClassRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
+	47,  // 118: substrate.ateapi.v1.CreateActorTemplateRequest.actor_template:type_name -> substrate.ateapi.v1.ActorTemplate
+	46,  // 119: substrate.ateapi.v1.GetActorTemplateRequest.actor_template:type_name -> substrate.ateapi.v1.ObjectRef
+	126, // 120: substrate.ateapi.v1.ListActorTemplatesRequest.options:type_name -> substrate.ateapi.v1.ListOptions
+	47,  // 121: substrate.ateapi.v1.ListActorTemplatesResponse.actor_templates:type_name -> substrate.ateapi.v1.ActorTemplate
+	46,  // 122: substrate.ateapi.v1.DeleteActorTemplateRequest.actor_template:type_name -> substrate.ateapi.v1.ObjectRef
+	125, // 123: substrate.ateapi.v1.DeleteActorTemplateRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
+	46,  // 124: substrate.ateapi.v1.GetActorRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
+	19,  // 125: substrate.ateapi.v1.CreateActorRequest.actor:type_name -> substrate.ateapi.v1.Actor
+	19,  // 126: substrate.ateapi.v1.UpdateActorRequest.actor:type_name -> substrate.ateapi.v1.Actor
+	46,  // 127: substrate.ateapi.v1.SuspendActorRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
+	102, // 128: substrate.ateapi.v1.SuspendActorRequest.options:type_name -> substrate.ateapi.v1.SuspendOptions
+	19,  // 129: substrate.ateapi.v1.SuspendActorResponse.actor:type_name -> substrate.ateapi.v1.Actor
+	10,  // 130: substrate.ateapi.v1.SuspendOptions.mode:type_name -> substrate.ateapi.v1.DurabilityMode
+	46,  // 131: substrate.ateapi.v1.ResumeActorRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
+	188, // 132: substrate.ateapi.v1.ResumeActorRequest.options:type_name -> substrate.ateapi.v1.ResumeActorRequest.Options
+	19,  // 133: substrate.ateapi.v1.ResumeActorResponse.actor:type_name -> substrate.ateapi.v1.Actor
+	46,  // 134: substrate.ateapi.v1.RevertActorRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
+	189, // 135: substrate.ateapi.v1.RevertActorRequest.options:type_name -> substrate.ateapi.v1.RevertActorRequest.Options
+	19,  // 136: substrate.ateapi.v1.RevertActorResponse.actor:type_name -> substrate.ateapi.v1.Actor
+	46,  // 137: substrate.ateapi.v1.DeleteActorRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
+	125, // 138: substrate.ateapi.v1.DeleteActorRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
+	46,  // 139: substrate.ateapi.v1.GetActorEgressPolicyRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
+	46,  // 140: substrate.ateapi.v1.CreateActorEgressPolicyRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
+	20,  // 141: substrate.ateapi.v1.CreateActorEgressPolicyRequest.egress_policy:type_name -> substrate.ateapi.v1.EgressPolicy
+	46,  // 142: substrate.ateapi.v1.UpdateActorEgressPolicyRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
+	20,  // 143: substrate.ateapi.v1.UpdateActorEgressPolicyRequest.egress_policy:type_name -> substrate.ateapi.v1.EgressPolicy
+	46,  // 144: substrate.ateapi.v1.DeleteActorEgressPolicyRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
+	125, // 145: substrate.ateapi.v1.DeleteActorEgressPolicyRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
+	46,  // 146: substrate.ateapi.v1.GetTagRequest.tag:type_name -> substrate.ateapi.v1.ObjectRef
+	46,  // 147: substrate.ateapi.v1.MintActorJwtRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
+	192, // 148: substrate.ateapi.v1.MintActorJwtResponse.expire_time:type_name -> google.protobuf.Timestamp
+	46,  // 149: substrate.ateapi.v1.MintActorCertificateRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
+	190, // 150: substrate.ateapi.v1.MintActorCertificateRequest.options:type_name -> substrate.ateapi.v1.MintActorCertificateRequest.Options
+	126, // 151: substrate.ateapi.v1.ListTagsRequest.options:type_name -> substrate.ateapi.v1.ListOptions
+	41,  // 152: substrate.ateapi.v1.ListTagsResponse.tags:type_name -> substrate.ateapi.v1.Tag
+	41,  // 153: substrate.ateapi.v1.CreateTagRequest.tag:type_name -> substrate.ateapi.v1.Tag
+	41,  // 154: substrate.ateapi.v1.UpdateTagRequest.tag:type_name -> substrate.ateapi.v1.Tag
+	46,  // 155: substrate.ateapi.v1.DeleteTagRequest.tag:type_name -> substrate.ateapi.v1.ObjectRef
+	125, // 156: substrate.ateapi.v1.DeleteTagRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
+	46,  // 157: substrate.ateapi.v1.GetExternalVolumeRequest.external_volume:type_name -> substrate.ateapi.v1.ObjectRef
+	126, // 158: substrate.ateapi.v1.ListExternalVolumesRequest.options:type_name -> substrate.ateapi.v1.ListOptions
+	42,  // 159: substrate.ateapi.v1.ListExternalVolumesResponse.external_volumes:type_name -> substrate.ateapi.v1.ExternalVolume
+	46,  // 160: substrate.ateapi.v1.ListWorkerActorAssignmentsRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
+	126, // 161: substrate.ateapi.v1.ListWorkerActorAssignmentsRequest.options:type_name -> substrate.ateapi.v1.ListOptions
+	152, // 162: substrate.ateapi.v1.ListWorkerActorAssignmentsResponse.actor_assignments:type_name -> substrate.ateapi.v1.ActorAssignment
+	126, // 163: substrate.ateapi.v1.ListWorkersRequest.options:type_name -> substrate.ateapi.v1.ListOptions
+	143, // 164: substrate.ateapi.v1.ListWorkersResponse.workers:type_name -> substrate.ateapi.v1.Worker
+	46,  // 165: substrate.ateapi.v1.GetWorkerRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
+	143, // 166: substrate.ateapi.v1.CreateWorkerRequest.worker:type_name -> substrate.ateapi.v1.Worker
+	143, // 167: substrate.ateapi.v1.UpdateWorkerRequest.worker:type_name -> substrate.ateapi.v1.Worker
+	46,  // 168: substrate.ateapi.v1.DeleteWorkerRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
+	125, // 169: substrate.ateapi.v1.DeleteWorkerRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
+	46,  // 170: substrate.ateapi.v1.DrainWorkerRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
+	143, // 171: substrate.ateapi.v1.DrainWorkerResponse.worker:type_name -> substrate.ateapi.v1.Worker
+	46,  // 172: substrate.ateapi.v1.MarkWorkerAvailableRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
+	143, // 173: substrate.ateapi.v1.MarkWorkerAvailableResponse.worker:type_name -> substrate.ateapi.v1.Worker
+	46,  // 174: substrate.ateapi.v1.MarkWorkerUnavailableRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
+	143, // 175: substrate.ateapi.v1.MarkWorkerUnavailableResponse.worker:type_name -> substrate.ateapi.v1.Worker
+	126, // 176: substrate.ateapi.v1.ListActorsRequest.options:type_name -> substrate.ateapi.v1.ListOptions
+	19,  // 177: substrate.ateapi.v1.ListActorsResponse.actors:type_name -> substrate.ateapi.v1.Actor
+	17,  // 178: substrate.ateapi.v1.Worker.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
+	191, // 179: substrate.ateapi.v1.Worker.labels:type_name -> substrate.ateapi.v1.Worker.LabelsEntry
+	144, // 180: substrate.ateapi.v1.Worker.status:type_name -> substrate.ateapi.v1.WorkerStatus
+	11,  // 181: substrate.ateapi.v1.WorkerStatus.state:type_name -> substrate.ateapi.v1.WorkerState
+	151, // 182: substrate.ateapi.v1.WorkerStatus.capacity:type_name -> substrate.ateapi.v1.WorkerResources
+	151, // 183: substrate.ateapi.v1.WorkerStatus.allocated:type_name -> substrate.ateapi.v1.WorkerResources
+	145, // 184: substrate.ateapi.v1.WorkerStatus.sandbox_classes:type_name -> substrate.ateapi.v1.WorkerSandboxClass
+	146, // 185: substrate.ateapi.v1.WorkerSandboxClass.default_runtime:type_name -> substrate.ateapi.v1.WorkerSandboxRuntime
+	146, // 186: substrate.ateapi.v1.WorkerSandboxClass.restorable_runtimes:type_name -> substrate.ateapi.v1.WorkerSandboxRuntime
+	149, // 187: substrate.ateapi.v1.WorkerSandboxRuntime.version:type_name -> substrate.ateapi.v1.VersionedSandboxCompat
+	147, // 188: substrate.ateapi.v1.WorkerSandboxRuntime.actor_overhead:type_name -> substrate.ateapi.v1.RuntimeOverhead
+	149, // 189: substrate.ateapi.v1.ActorSandboxRuntime.version:type_name -> substrate.ateapi.v1.VersionedSandboxCompat
+	150, // 190: substrate.ateapi.v1.VersionedSandboxCompat.attributes:type_name -> substrate.ateapi.v1.AttributeEntry
+	17,  // 191: substrate.ateapi.v1.ActorAssignment.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
+	46,  // 192: substrate.ateapi.v1.ActorAssignment.actor:type_name -> substrate.ateapi.v1.ObjectRef
+	49,  // 193: substrate.ateapi.v1.ActorAssignment.resources:type_name -> substrate.ateapi.v1.Resources
+	46,  // 194: substrate.ateapi.v1.AcquireWorkerEpochRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
+	46,  // 195: substrate.ateapi.v1.RegisterWorkerRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
+	151, // 196: substrate.ateapi.v1.RegisterWorkerRequest.capacity:type_name -> substrate.ateapi.v1.WorkerResources
+	143, // 197: substrate.ateapi.v1.RegisterWorkerResponse.worker:type_name -> substrate.ateapi.v1.Worker
+	46,  // 198: substrate.ateapi.v1.SetWorkerSandboxRuntimesRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
+	145, // 199: substrate.ateapi.v1.SetWorkerSandboxRuntimesRequest.sandbox_classes:type_name -> substrate.ateapi.v1.WorkerSandboxClass
+	143, // 200: substrate.ateapi.v1.SetWorkerSandboxRuntimesResponse.worker:type_name -> substrate.ateapi.v1.Worker
+	46,  // 201: substrate.ateapi.v1.MintWorkerActorCertificateRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
+	46,  // 202: substrate.ateapi.v1.MintWorkerActorCertificateRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
+	46,  // 203: substrate.ateapi.v1.MintWorkerActorJwtRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
+	192, // 204: substrate.ateapi.v1.MintWorkerActorJwtResponse.expire_time:type_name -> google.protobuf.Timestamp
+	46,  // 205: substrate.ateapi.v1.RequestActorSuspendRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
+	46,  // 206: substrate.ateapi.v1.RequestActorSuspendRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
+	19,  // 207: substrate.ateapi.v1.RequestActorSuspendResponse.actor:type_name -> substrate.ateapi.v1.Actor
+	46,  // 208: substrate.ateapi.v1.ReportActorCrashedRequest.worker:type_name -> substrate.ateapi.v1.ObjectRef
+	46,  // 209: substrate.ateapi.v1.ReportActorCrashedRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
+	19,  // 210: substrate.ateapi.v1.ReportActorCrashedResponse.actor:type_name -> substrate.ateapi.v1.Actor
+	46,  // 211: substrate.ateapi.v1.ReportActorSnapshotStateRequest.actor:type_name -> substrate.ateapi.v1.ObjectRef
+	169, // 212: substrate.ateapi.v1.ReportActorSnapshotStateRequest.state:type_name -> substrate.ateapi.v1.ActorSnapshotState
+	170, // 213: substrate.ateapi.v1.ActorSnapshotState.latest_local:type_name -> substrate.ateapi.v1.SnapshotReport
+	170, // 214: substrate.ateapi.v1.ActorSnapshotState.uploading:type_name -> substrate.ateapi.v1.SnapshotReport
+	170, // 215: substrate.ateapi.v1.ActorSnapshotState.latest_durable:type_name -> substrate.ateapi.v1.SnapshotReport
+	192, // 216: substrate.ateapi.v1.ActorSnapshotState.upload_due_time:type_name -> google.protobuf.Timestamp
+	2,   // 217: substrate.ateapi.v1.SnapshotReport.fidelity:type_name -> substrate.ateapi.v1.SnapshotFidelity
+	13,  // 218: substrate.ateapi.v1.SnapshotReport.object:type_name -> substrate.ateapi.v1.ObjectSnapshot
+	192, // 219: substrate.ateapi.v1.SnapshotReport.local_commit_time:type_name -> google.protobuf.Timestamp
+	192, // 220: substrate.ateapi.v1.SnapshotReport.durable_complete_time:type_name -> google.protobuf.Timestamp
+	17,  // 221: substrate.ateapi.v1.AccessPolicy.metadata:type_name -> substrate.ateapi.v1.ResourceMetadata
+	172, // 222: substrate.ateapi.v1.AccessPolicy.bindings:type_name -> substrate.ateapi.v1.Binding
+	171, // 223: substrate.ateapi.v1.CreateGlobalAccessPolicyRequest.access_policy:type_name -> substrate.ateapi.v1.AccessPolicy
+	171, // 224: substrate.ateapi.v1.UpdateGlobalAccessPolicyRequest.access_policy:type_name -> substrate.ateapi.v1.AccessPolicy
+	46,  // 225: substrate.ateapi.v1.GetAtespaceAccessPolicyRequest.atespace:type_name -> substrate.ateapi.v1.ObjectRef
+	46,  // 226: substrate.ateapi.v1.CreateAtespaceAccessPolicyRequest.atespace:type_name -> substrate.ateapi.v1.ObjectRef
+	171, // 227: substrate.ateapi.v1.CreateAtespaceAccessPolicyRequest.access_policy:type_name -> substrate.ateapi.v1.AccessPolicy
+	46,  // 228: substrate.ateapi.v1.UpdateAtespaceAccessPolicyRequest.atespace:type_name -> substrate.ateapi.v1.ObjectRef
+	171, // 229: substrate.ateapi.v1.UpdateAtespaceAccessPolicyRequest.access_policy:type_name -> substrate.ateapi.v1.AccessPolicy
+	46,  // 230: substrate.ateapi.v1.DeleteAtespaceAccessPolicyRequest.atespace:type_name -> substrate.ateapi.v1.ObjectRef
+	125, // 231: substrate.ateapi.v1.DeleteAtespaceAccessPolicyRequest.options:type_name -> substrate.ateapi.v1.DeleteOptions
+	12,  // 232: substrate.ateapi.v1.ResourceAnnotation.scope:type_name -> substrate.ateapi.v1.Scope
+	182, // 233: substrate.ateapi.v1.MethodAnnotation.preview_gate:type_name -> substrate.ateapi.v1.MethodPreviewGate
+	184, // 234: substrate.ateapi.v1.FieldAnnotation.preview_gate:type_name -> substrate.ateapi.v1.FieldPreviewGate
+	193, // 235: substrate.ateapi.v1.resource:extendee -> google.protobuf.MessageOptions
+	194, // 236: substrate.ateapi.v1.method:extendee -> google.protobuf.MethodOptions
+	195, // 237: substrate.ateapi.v1.field:extendee -> google.protobuf.FieldOptions
+	180, // 238: substrate.ateapi.v1.resource:type_name -> substrate.ateapi.v1.ResourceAnnotation
+	181, // 239: substrate.ateapi.v1.method:type_name -> substrate.ateapi.v1.MethodAnnotation
+	183, // 240: substrate.ateapi.v1.field:type_name -> substrate.ateapi.v1.FieldAnnotation
+	97,  // 241: substrate.ateapi.v1.Control.GetActor:input_type -> substrate.ateapi.v1.GetActorRequest
+	98,  // 242: substrate.ateapi.v1.Control.CreateActor:input_type -> substrate.ateapi.v1.CreateActorRequest
+	99,  // 243: substrate.ateapi.v1.Control.UpdateActor:input_type -> substrate.ateapi.v1.UpdateActorRequest
+	100, // 244: substrate.ateapi.v1.Control.SuspendActor:input_type -> substrate.ateapi.v1.SuspendActorRequest
+	103, // 245: substrate.ateapi.v1.Control.ResumeActor:input_type -> substrate.ateapi.v1.ResumeActorRequest
+	105, // 246: substrate.ateapi.v1.Control.RevertActor:input_type -> substrate.ateapi.v1.RevertActorRequest
+	107, // 247: substrate.ateapi.v1.Control.DeleteActor:input_type -> substrate.ateapi.v1.DeleteActorRequest
+	108, // 248: substrate.ateapi.v1.Control.GetActorEgressPolicy:input_type -> substrate.ateapi.v1.GetActorEgressPolicyRequest
+	109, // 249: substrate.ateapi.v1.Control.CreateActorEgressPolicy:input_type -> substrate.ateapi.v1.CreateActorEgressPolicyRequest
+	110, // 250: substrate.ateapi.v1.Control.UpdateActorEgressPolicy:input_type -> substrate.ateapi.v1.UpdateActorEgressPolicyRequest
+	111, // 251: substrate.ateapi.v1.Control.DeleteActorEgressPolicy:input_type -> substrate.ateapi.v1.DeleteActorEgressPolicyRequest
+	113, // 252: substrate.ateapi.v1.Control.MintActorJwt:input_type -> substrate.ateapi.v1.MintActorJwtRequest
+	115, // 253: substrate.ateapi.v1.Control.MintActorCertificate:input_type -> substrate.ateapi.v1.MintActorCertificateRequest
+	119, // 254: substrate.ateapi.v1.Control.CreateTag:input_type -> substrate.ateapi.v1.CreateTagRequest
+	112, // 255: substrate.ateapi.v1.Control.GetTag:input_type -> substrate.ateapi.v1.GetTagRequest
+	117, // 256: substrate.ateapi.v1.Control.ListTags:input_type -> substrate.ateapi.v1.ListTagsRequest
+	120, // 257: substrate.ateapi.v1.Control.UpdateTag:input_type -> substrate.ateapi.v1.UpdateTagRequest
+	121, // 258: substrate.ateapi.v1.Control.DeleteTag:input_type -> substrate.ateapi.v1.DeleteTagRequest
+	122, // 259: substrate.ateapi.v1.Control.GetExternalVolume:input_type -> substrate.ateapi.v1.GetExternalVolumeRequest
+	123, // 260: substrate.ateapi.v1.Control.ListExternalVolumes:input_type -> substrate.ateapi.v1.ListExternalVolumesRequest
+	129, // 261: substrate.ateapi.v1.Control.ListWorkers:input_type -> substrate.ateapi.v1.ListWorkersRequest
+	131, // 262: substrate.ateapi.v1.Control.GetWorker:input_type -> substrate.ateapi.v1.GetWorkerRequest
+	132, // 263: substrate.ateapi.v1.Control.CreateWorker:input_type -> substrate.ateapi.v1.CreateWorkerRequest
+	133, // 264: substrate.ateapi.v1.Control.UpdateWorker:input_type -> substrate.ateapi.v1.UpdateWorkerRequest
+	134, // 265: substrate.ateapi.v1.Control.DeleteWorker:input_type -> substrate.ateapi.v1.DeleteWorkerRequest
+	135, // 266: substrate.ateapi.v1.Control.DrainWorker:input_type -> substrate.ateapi.v1.DrainWorkerRequest
+	137, // 267: substrate.ateapi.v1.Control.MarkWorkerAvailable:input_type -> substrate.ateapi.v1.MarkWorkerAvailableRequest
+	139, // 268: substrate.ateapi.v1.Control.MarkWorkerUnavailable:input_type -> substrate.ateapi.v1.MarkWorkerUnavailableRequest
+	127, // 269: substrate.ateapi.v1.Control.ListWorkerActorAssignments:input_type -> substrate.ateapi.v1.ListWorkerActorAssignmentsRequest
+	141, // 270: substrate.ateapi.v1.Control.ListActors:input_type -> substrate.ateapi.v1.ListActorsRequest
+	76,  // 271: substrate.ateapi.v1.Control.CreateAtespace:input_type -> substrate.ateapi.v1.CreateAtespaceRequest
+	77,  // 272: substrate.ateapi.v1.Control.GetAtespace:input_type -> substrate.ateapi.v1.GetAtespaceRequest
+	78,  // 273: substrate.ateapi.v1.Control.ListAtespaces:input_type -> substrate.ateapi.v1.ListAtespacesRequest
+	80,  // 274: substrate.ateapi.v1.Control.DeleteAtespace:input_type -> substrate.ateapi.v1.DeleteAtespaceRequest
+	81,  // 275: substrate.ateapi.v1.Control.CreateCsiDriver:input_type -> substrate.ateapi.v1.CreateCsiDriverRequest
+	82,  // 276: substrate.ateapi.v1.Control.GetCsiDriver:input_type -> substrate.ateapi.v1.GetCsiDriverRequest
+	83,  // 277: substrate.ateapi.v1.Control.ListCsiDrivers:input_type -> substrate.ateapi.v1.ListCsiDriversRequest
+	85,  // 278: substrate.ateapi.v1.Control.UpdateCsiDriver:input_type -> substrate.ateapi.v1.UpdateCsiDriverRequest
+	86,  // 279: substrate.ateapi.v1.Control.DeleteCsiDriver:input_type -> substrate.ateapi.v1.DeleteCsiDriverRequest
+	87,  // 280: substrate.ateapi.v1.Control.CreateExternalVolumeClass:input_type -> substrate.ateapi.v1.CreateExternalVolumeClassRequest
+	88,  // 281: substrate.ateapi.v1.Control.GetExternalVolumeClass:input_type -> substrate.ateapi.v1.GetExternalVolumeClassRequest
+	89,  // 282: substrate.ateapi.v1.Control.ListExternalVolumeClasses:input_type -> substrate.ateapi.v1.ListExternalVolumeClassesRequest
+	91,  // 283: substrate.ateapi.v1.Control.DeleteExternalVolumeClass:input_type -> substrate.ateapi.v1.DeleteExternalVolumeClassRequest
+	92,  // 284: substrate.ateapi.v1.Control.CreateActorTemplate:input_type -> substrate.ateapi.v1.CreateActorTemplateRequest
+	93,  // 285: substrate.ateapi.v1.Control.GetActorTemplate:input_type -> substrate.ateapi.v1.GetActorTemplateRequest
+	94,  // 286: substrate.ateapi.v1.Control.ListActorTemplates:input_type -> substrate.ateapi.v1.ListActorTemplatesRequest
+	96,  // 287: substrate.ateapi.v1.Control.DeleteActorTemplate:input_type -> substrate.ateapi.v1.DeleteActorTemplateRequest
+	173, // 288: substrate.ateapi.v1.Control.GetGlobalAccessPolicy:input_type -> substrate.ateapi.v1.GetGlobalAccessPolicyRequest
+	174, // 289: substrate.ateapi.v1.Control.CreateGlobalAccessPolicy:input_type -> substrate.ateapi.v1.CreateGlobalAccessPolicyRequest
+	175, // 290: substrate.ateapi.v1.Control.UpdateGlobalAccessPolicy:input_type -> substrate.ateapi.v1.UpdateGlobalAccessPolicyRequest
+	176, // 291: substrate.ateapi.v1.Control.GetAtespaceAccessPolicy:input_type -> substrate.ateapi.v1.GetAtespaceAccessPolicyRequest
+	177, // 292: substrate.ateapi.v1.Control.CreateAtespaceAccessPolicy:input_type -> substrate.ateapi.v1.CreateAtespaceAccessPolicyRequest
+	178, // 293: substrate.ateapi.v1.Control.UpdateAtespaceAccessPolicy:input_type -> substrate.ateapi.v1.UpdateAtespaceAccessPolicyRequest
+	179, // 294: substrate.ateapi.v1.Control.DeleteAtespaceAccessPolicy:input_type -> substrate.ateapi.v1.DeleteAtespaceAccessPolicyRequest
+	153, // 295: substrate.ateapi.v1.WorkerService.AcquireWorkerEpoch:input_type -> substrate.ateapi.v1.AcquireWorkerEpochRequest
+	155, // 296: substrate.ateapi.v1.WorkerService.RegisterWorker:input_type -> substrate.ateapi.v1.RegisterWorkerRequest
+	157, // 297: substrate.ateapi.v1.WorkerService.SetWorkerSandboxRuntimes:input_type -> substrate.ateapi.v1.SetWorkerSandboxRuntimesRequest
+	159, // 298: substrate.ateapi.v1.WorkerService.MintWorkerActorCertificate:input_type -> substrate.ateapi.v1.MintWorkerActorCertificateRequest
+	161, // 299: substrate.ateapi.v1.WorkerService.MintWorkerActorJwt:input_type -> substrate.ateapi.v1.MintWorkerActorJwtRequest
+	163, // 300: substrate.ateapi.v1.WorkerService.RequestActorSuspend:input_type -> substrate.ateapi.v1.RequestActorSuspendRequest
+	167, // 301: substrate.ateapi.v1.WorkerService.ReportActorSnapshotState:input_type -> substrate.ateapi.v1.ReportActorSnapshotStateRequest
+	165, // 302: substrate.ateapi.v1.WorkerService.ReportActorCrashed:input_type -> substrate.ateapi.v1.ReportActorCrashedRequest
+	19,  // 303: substrate.ateapi.v1.Control.GetActor:output_type -> substrate.ateapi.v1.Actor
+	19,  // 304: substrate.ateapi.v1.Control.CreateActor:output_type -> substrate.ateapi.v1.Actor
+	19,  // 305: substrate.ateapi.v1.Control.UpdateActor:output_type -> substrate.ateapi.v1.Actor
+	101, // 306: substrate.ateapi.v1.Control.SuspendActor:output_type -> substrate.ateapi.v1.SuspendActorResponse
+	104, // 307: substrate.ateapi.v1.Control.ResumeActor:output_type -> substrate.ateapi.v1.ResumeActorResponse
+	106, // 308: substrate.ateapi.v1.Control.RevertActor:output_type -> substrate.ateapi.v1.RevertActorResponse
+	19,  // 309: substrate.ateapi.v1.Control.DeleteActor:output_type -> substrate.ateapi.v1.Actor
+	20,  // 310: substrate.ateapi.v1.Control.GetActorEgressPolicy:output_type -> substrate.ateapi.v1.EgressPolicy
+	20,  // 311: substrate.ateapi.v1.Control.CreateActorEgressPolicy:output_type -> substrate.ateapi.v1.EgressPolicy
+	20,  // 312: substrate.ateapi.v1.Control.UpdateActorEgressPolicy:output_type -> substrate.ateapi.v1.EgressPolicy
+	20,  // 313: substrate.ateapi.v1.Control.DeleteActorEgressPolicy:output_type -> substrate.ateapi.v1.EgressPolicy
+	114, // 314: substrate.ateapi.v1.Control.MintActorJwt:output_type -> substrate.ateapi.v1.MintActorJwtResponse
+	116, // 315: substrate.ateapi.v1.Control.MintActorCertificate:output_type -> substrate.ateapi.v1.MintActorCertificateResponse
+	41,  // 316: substrate.ateapi.v1.Control.CreateTag:output_type -> substrate.ateapi.v1.Tag
+	41,  // 317: substrate.ateapi.v1.Control.GetTag:output_type -> substrate.ateapi.v1.Tag
+	118, // 318: substrate.ateapi.v1.Control.ListTags:output_type -> substrate.ateapi.v1.ListTagsResponse
+	41,  // 319: substrate.ateapi.v1.Control.UpdateTag:output_type -> substrate.ateapi.v1.Tag
+	41,  // 320: substrate.ateapi.v1.Control.DeleteTag:output_type -> substrate.ateapi.v1.Tag
+	42,  // 321: substrate.ateapi.v1.Control.GetExternalVolume:output_type -> substrate.ateapi.v1.ExternalVolume
+	124, // 322: substrate.ateapi.v1.Control.ListExternalVolumes:output_type -> substrate.ateapi.v1.ListExternalVolumesResponse
+	130, // 323: substrate.ateapi.v1.Control.ListWorkers:output_type -> substrate.ateapi.v1.ListWorkersResponse
+	143, // 324: substrate.ateapi.v1.Control.GetWorker:output_type -> substrate.ateapi.v1.Worker
+	143, // 325: substrate.ateapi.v1.Control.CreateWorker:output_type -> substrate.ateapi.v1.Worker
+	143, // 326: substrate.ateapi.v1.Control.UpdateWorker:output_type -> substrate.ateapi.v1.Worker
+	143, // 327: substrate.ateapi.v1.Control.DeleteWorker:output_type -> substrate.ateapi.v1.Worker
+	136, // 328: substrate.ateapi.v1.Control.DrainWorker:output_type -> substrate.ateapi.v1.DrainWorkerResponse
+	138, // 329: substrate.ateapi.v1.Control.MarkWorkerAvailable:output_type -> substrate.ateapi.v1.MarkWorkerAvailableResponse
+	140, // 330: substrate.ateapi.v1.Control.MarkWorkerUnavailable:output_type -> substrate.ateapi.v1.MarkWorkerUnavailableResponse
+	128, // 331: substrate.ateapi.v1.Control.ListWorkerActorAssignments:output_type -> substrate.ateapi.v1.ListWorkerActorAssignmentsResponse
+	142, // 332: substrate.ateapi.v1.Control.ListActors:output_type -> substrate.ateapi.v1.ListActorsResponse
+	45,  // 333: substrate.ateapi.v1.Control.CreateAtespace:output_type -> substrate.ateapi.v1.Atespace
+	45,  // 334: substrate.ateapi.v1.Control.GetAtespace:output_type -> substrate.ateapi.v1.Atespace
+	79,  // 335: substrate.ateapi.v1.Control.ListAtespaces:output_type -> substrate.ateapi.v1.ListAtespacesResponse
+	45,  // 336: substrate.ateapi.v1.Control.DeleteAtespace:output_type -> substrate.ateapi.v1.Atespace
+	67,  // 337: substrate.ateapi.v1.Control.CreateCsiDriver:output_type -> substrate.ateapi.v1.CsiDriver
+	67,  // 338: substrate.ateapi.v1.Control.GetCsiDriver:output_type -> substrate.ateapi.v1.CsiDriver
+	84,  // 339: substrate.ateapi.v1.Control.ListCsiDrivers:output_type -> substrate.ateapi.v1.ListCsiDriversResponse
+	67,  // 340: substrate.ateapi.v1.Control.UpdateCsiDriver:output_type -> substrate.ateapi.v1.CsiDriver
+	67,  // 341: substrate.ateapi.v1.Control.DeleteCsiDriver:output_type -> substrate.ateapi.v1.CsiDriver
+	65,  // 342: substrate.ateapi.v1.Control.CreateExternalVolumeClass:output_type -> substrate.ateapi.v1.ExternalVolumeClass
+	65,  // 343: substrate.ateapi.v1.Control.GetExternalVolumeClass:output_type -> substrate.ateapi.v1.ExternalVolumeClass
+	90,  // 344: substrate.ateapi.v1.Control.ListExternalVolumeClasses:output_type -> substrate.ateapi.v1.ListExternalVolumeClassesResponse
+	65,  // 345: substrate.ateapi.v1.Control.DeleteExternalVolumeClass:output_type -> substrate.ateapi.v1.ExternalVolumeClass
+	47,  // 346: substrate.ateapi.v1.Control.CreateActorTemplate:output_type -> substrate.ateapi.v1.ActorTemplate
+	47,  // 347: substrate.ateapi.v1.Control.GetActorTemplate:output_type -> substrate.ateapi.v1.ActorTemplate
+	95,  // 348: substrate.ateapi.v1.Control.ListActorTemplates:output_type -> substrate.ateapi.v1.ListActorTemplatesResponse
+	47,  // 349: substrate.ateapi.v1.Control.DeleteActorTemplate:output_type -> substrate.ateapi.v1.ActorTemplate
+	171, // 350: substrate.ateapi.v1.Control.GetGlobalAccessPolicy:output_type -> substrate.ateapi.v1.AccessPolicy
+	171, // 351: substrate.ateapi.v1.Control.CreateGlobalAccessPolicy:output_type -> substrate.ateapi.v1.AccessPolicy
+	171, // 352: substrate.ateapi.v1.Control.UpdateGlobalAccessPolicy:output_type -> substrate.ateapi.v1.AccessPolicy
+	171, // 353: substrate.ateapi.v1.Control.GetAtespaceAccessPolicy:output_type -> substrate.ateapi.v1.AccessPolicy
+	171, // 354: substrate.ateapi.v1.Control.CreateAtespaceAccessPolicy:output_type -> substrate.ateapi.v1.AccessPolicy
+	171, // 355: substrate.ateapi.v1.Control.UpdateAtespaceAccessPolicy:output_type -> substrate.ateapi.v1.AccessPolicy
+	171, // 356: substrate.ateapi.v1.Control.DeleteAtespaceAccessPolicy:output_type -> substrate.ateapi.v1.AccessPolicy
+	154, // 357: substrate.ateapi.v1.WorkerService.AcquireWorkerEpoch:output_type -> substrate.ateapi.v1.AcquireWorkerEpochResponse
+	156, // 358: substrate.ateapi.v1.WorkerService.RegisterWorker:output_type -> substrate.ateapi.v1.RegisterWorkerResponse
+	158, // 359: substrate.ateapi.v1.WorkerService.SetWorkerSandboxRuntimes:output_type -> substrate.ateapi.v1.SetWorkerSandboxRuntimesResponse
+	160, // 360: substrate.ateapi.v1.WorkerService.MintWorkerActorCertificate:output_type -> substrate.ateapi.v1.MintWorkerActorCertificateResponse
+	162, // 361: substrate.ateapi.v1.WorkerService.MintWorkerActorJwt:output_type -> substrate.ateapi.v1.MintWorkerActorJwtResponse
+	164, // 362: substrate.ateapi.v1.WorkerService.RequestActorSuspend:output_type -> substrate.ateapi.v1.RequestActorSuspendResponse
+	168, // 363: substrate.ateapi.v1.WorkerService.ReportActorSnapshotState:output_type -> substrate.ateapi.v1.ReportActorSnapshotStateResponse
+	166, // 364: substrate.ateapi.v1.WorkerService.ReportActorCrashed:output_type -> substrate.ateapi.v1.ReportActorCrashedResponse
+	303, // [303:365] is the sub-list for method output_type
+	241, // [241:303] is the sub-list for method input_type
+	238, // [238:241] is the sub-list for extension type_name
+	235, // [235:238] is the sub-list for extension extendee
+	0,   // [0:235] is the sub-list for field type_name
 }
 
 func init() { file_api_ateapi_v1_ateapi_proto_init() }
@@ -13915,7 +13995,7 @@ func file_api_ateapi_v1_ateapi_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_ateapi_v1_ateapi_proto_rawDesc), len(file_api_ateapi_v1_ateapi_proto_rawDesc)),
-			NumEnums:      12,
+			NumEnums:      13,
 			NumMessages:   179,
 			NumExtensions: 3,
 			NumServices:   2,

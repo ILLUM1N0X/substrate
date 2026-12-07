@@ -97,7 +97,7 @@ func assertPluginClosed(t *testing.T, plugin volume.VolumePluginControlPlane) {
 
 func mustGetCSIPlugin(t *testing.T, svc *RPCService, driverName, wantVolID string) *csi.Plugin {
 	t.Helper()
-	got, release, err := svc.GetPlugin(t.Context(), driverName)
+	got, _, release, err := svc.GetPlugin(t.Context(), driverName)
 	plugin, ok := got.(*csi.Plugin)
 	if err != nil || !ok || release == nil {
 		t.Fatalf("GetPlugin(%q) = (%T, %p, %v), want (*csi.Plugin, non-nil release, nil)", driverName, got, release, err)
@@ -126,7 +126,7 @@ func mustGetSwappedPlugin(t *testing.T, svc *RPCService, driverName, wantVolID s
 }
 func mustFailGetPlugin(t *testing.T, svc *RPCService, driverName string, wantErr error, wantSubstr string) {
 	t.Helper()
-	_, _, err := svc.GetPlugin(t.Context(), driverName)
+	_, _, _, err := svc.GetPlugin(t.Context(), driverName)
 	if err == nil || errors.Is(err, store.ErrNotFound) || (wantErr != nil && !errors.Is(err, wantErr)) || !strings.Contains(err.Error(), wantSubstr) {
 		t.Fatalf("GetPlugin(%q) error = %v, want non-store.ErrNotFound matching (%v, %q)", driverName, err, wantErr, wantSubstr)
 	}
@@ -202,7 +202,7 @@ func TestRPCServiceGetPlugin(t *testing.T) {
 		svc, _ := NewRPCService(nil, nil, nil, nil, "", plugins, nil, "", nil, nil, "", preview.NewForTest(t))
 		svc.impl = &faultyServiceStore{err: errors.New("unexpected store call")}
 		delete(plugins, "nfs.csi.k8s.io")
-		got, release, err := svc.GetPlugin(ctx, "nfs.csi.k8s.io")
+		got, _, release, err := svc.GetPlugin(ctx, "nfs.csi.k8s.io")
 		if err != nil || got != staticPlugin || release == nil {
 			t.Fatalf("GetPlugin() = (%v, %p, %v), want static override", got, release, err)
 		}
@@ -250,7 +250,7 @@ func TestRPCServiceGetPlugin(t *testing.T) {
 		svc := cleanupCSIPlugins(t, rpcSvc)
 		v1 := mustCreateDriver(t, st, cfgName, driverName, ep1)
 
-		leased1, release1, err := svc.GetPlugin(ctx, driverName)
+		leased1, _, release1, err := svc.GetPlugin(ctx, driverName)
 		if err != nil {
 			t.Fatalf("GetPlugin(ep1) = %v", err)
 		}
@@ -266,7 +266,7 @@ func TestRPCServiceGetPlugin(t *testing.T) {
 		release1() // idempotent
 		assertPluginClosed(t, leased1)
 
-		leased2, release2, err := svc.GetPlugin(ctx, driverName)
+		leased2, _, release2, err := svc.GetPlugin(ctx, driverName)
 		if err != nil {
 			t.Fatalf("GetPlugin(ep2) = %v", err)
 		}
@@ -320,7 +320,7 @@ func TestRPCServiceGetPlugin(t *testing.T) {
 			var gotRelease func()
 			var gotErr error
 			var wg sync.WaitGroup
-			wg.Go(func() { gotPlugin, gotRelease, gotErr = svc.GetPlugin(ctx, driver) })
+			wg.Go(func() { gotPlugin, _, gotRelease, gotErr = svc.GetPlugin(ctx, driver) })
 			<-enteredEp1
 			var wantPlugin *csi.Plugin
 			switch mode {

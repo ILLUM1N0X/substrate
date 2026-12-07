@@ -152,9 +152,13 @@ func TestApply(t *testing.T) {
 			{TlsPassthrough: &ateapi.TlsPassthroughRule{Hostnames: []string{"tcp.example.com"}}},
 		}}},
 	}, {
-		name: "csi driver has no defaults",
+		name: "csi driver volume group policy defaults to set",
 		in:   &ateapi.CsiDriver{Metadata: &ateapi.ResourceMetadata{Name: "csi-nfs"}, DriverName: "nfs.csi.k8s.io", ControllerEndpoint: &ateapi.CsiDriverEndpoint{Host: "csi-nfs", Port: 9000}},
-		want: &ateapi.CsiDriver{Metadata: &ateapi.ResourceMetadata{Name: "csi-nfs"}, DriverName: "nfs.csi.k8s.io", ControllerEndpoint: &ateapi.CsiDriverEndpoint{Host: "csi-nfs", Port: 9000}},
+		want: &ateapi.CsiDriver{Metadata: &ateapi.ResourceMetadata{Name: "csi-nfs"}, DriverName: "nfs.csi.k8s.io", ControllerEndpoint: &ateapi.CsiDriverEndpoint{Host: "csi-nfs", Port: 9000}, VolumeGroupPolicy: ateapi.CsiDriverVolumeGroupPolicy_CSI_DRIVER_VOLUME_GROUP_POLICY_SET},
+	}, {
+		name: "csi driver volume group policy kept",
+		in:   &ateapi.CsiDriver{VolumeGroupPolicy: ateapi.CsiDriverVolumeGroupPolicy_CSI_DRIVER_VOLUME_GROUP_POLICY_NONE},
+		want: &ateapi.CsiDriver{VolumeGroupPolicy: ateapi.CsiDriverVolumeGroupPolicy_CSI_DRIVER_VOLUME_GROUP_POLICY_NONE},
 	}, {
 		name: "external volume has no defaults",
 		in:   &ateapi.ExternalVolume{Status: &ateapi.ExternalVolumeStatus{Csi: &ateapi.CsiVolumeStatus{VolumeId: "pvc-1", DriverName: "nfs.csi.k8s.io"}}},

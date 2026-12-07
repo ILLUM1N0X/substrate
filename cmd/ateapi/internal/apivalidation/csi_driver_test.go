@@ -30,6 +30,7 @@ func validCSIDriver(mutate ...func(*ateapi.CsiDriver)) *ateapi.CsiDriver {
 		Metadata:           &ateapi.ResourceMetadata{Name: "csi-nfs"},
 		DriverName:         "nfs.csi.k8s.io",
 		ControllerEndpoint: &ateapi.CsiDriverEndpoint{Host: "csi-nfs.ate-system.svc", Port: 9000},
+		VolumeGroupPolicy:  ateapi.CsiDriverVolumeGroupPolicy_CSI_DRIVER_VOLUME_GROUP_POLICY_SET,
 	}
 	for _, fn := range mutate {
 		if fn != nil {
@@ -75,6 +76,15 @@ func TestValidateCreateCSIDriverRequest(t *testing.T) {
 		{"missing endpoint port", &ateapi.CreateCsiDriverRequest{CsiDriver: validCSIDriver(func(d *ateapi.CsiDriver) { d.ControllerEndpoint.Port = 0 })}, field.ErrorList{field.Required(ep.Child("port"), "")}},
 		{"negative endpoint port", &ateapi.CreateCsiDriverRequest{CsiDriver: validCSIDriver(func(d *ateapi.CsiDriver) { d.ControllerEndpoint.Port = -1 })}, field.ErrorList{field.Invalid(ep.Child("port"), int32(-1), "").WithOrigin("minimum")}},
 		{"too-large endpoint port", &ateapi.CreateCsiDriverRequest{CsiDriver: validCSIDriver(func(d *ateapi.CsiDriver) { d.ControllerEndpoint.Port = 65536 })}, field.ErrorList{field.Invalid(ep.Child("port"), int32(65536), "").WithOrigin("maximum")}},
+		{"volume_group_policy none", &ateapi.CreateCsiDriverRequest{CsiDriver: validCSIDriver(func(d *ateapi.CsiDriver) {
+			d.VolumeGroupPolicy = ateapi.CsiDriverVolumeGroupPolicy_CSI_DRIVER_VOLUME_GROUP_POLICY_NONE
+		})}, nil},
+		{"missing volume_group_policy", &ateapi.CreateCsiDriverRequest{CsiDriver: validCSIDriver(func(d *ateapi.CsiDriver) {
+			d.VolumeGroupPolicy = ateapi.CsiDriverVolumeGroupPolicy_CSI_DRIVER_VOLUME_GROUP_POLICY_UNSPECIFIED
+		})}, field.ErrorList{field.Required(cd.Child("volume_group_policy"), "")}},
+		{"unknown volume_group_policy", &ateapi.CreateCsiDriverRequest{CsiDriver: validCSIDriver(func(d *ateapi.CsiDriver) {
+			d.VolumeGroupPolicy = 3
+		})}, field.ErrorList{field.Invalid(cd.Child("volume_group_policy"), nil, "").WithOrigin("maximum")}},
 		{"tls missing server_name", &ateapi.CreateCsiDriverRequest{CsiDriver: validCSIDriver(func(d *ateapi.CsiDriver) {
 			d.Tls = &ateapi.CsiDriverTlsConfig{}
 		})}, field.ErrorList{field.Required(tlsPath.Child("server_name"), "")}},

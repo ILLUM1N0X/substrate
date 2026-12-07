@@ -691,6 +691,26 @@ message ExternalVolumeSource {
   // +k8s:eachVal=+k8s:maxBytes=256
   // +k8s:customValidation # at most 512 bytes in total; no control characters or surrounding whitespace
   repeated string mount_options = 5;
+
+  // volume_group_policy is the `volume_group_policy` of the volume's
+  // CsiDriver.
+  //
+  // +k8s:optional
+  // +k8s:maximum=2 # keep this in sync with the VolumeGroupPolicy enum
+  VolumeGroupPolicy volume_group_policy = 6;
+}
+
+// VolumeGroupPolicy says whether atelet sets the group of an external volume
+// for the non-root containers that mount it.
+enum VolumeGroupPolicy {
+  // atelet sets the group, and logs a warning if that fails. Only an
+  // ate-api-server older than this field leaves it unset.
+  VOLUME_GROUP_POLICY_UNSPECIFIED = 0;
+  // atelet sets the group, and fails the mount if that fails.
+  VOLUME_GROUP_POLICY_SET = 1;
+  // atelet leaves the group to the driver.
+  VOLUME_GROUP_POLICY_NONE = 2;
+  // Keep this in sync with ExternalVolumeSource.volume_group_policy's maximum.
 }
 
 message ImageVolumeSource {

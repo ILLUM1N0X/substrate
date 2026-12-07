@@ -270,7 +270,7 @@ func provisionActorVolumes(ctx context.Context, registry VolumePluginRegistry, c
 		if err != nil {
 			return nil, err
 		}
-		plugin, release, err := registry.GetPlugin(ctx, class.driver)
+		plugin, _, release, err := registry.GetPlugin(ctx, class.driver)
 		if err != nil {
 			return nil, apierror.FailedPrecondition("failed to get volume plugin for driver %q (ExternalVolumeClass %q): %v", class.driver, class.name, err)
 		}
@@ -378,7 +378,7 @@ func deleteActorVolumes(ctx context.Context, registry VolumePluginRegistry, clas
 		if driver != "" {
 			// TODO: Standardize volume plugin lookup and error handling across control plane
 			// and worker plane (e.g. via a shared helper).
-			plugin, release, err := registry.GetPlugin(ctx, driver)
+			plugin, _, release, err := registry.GetPlugin(ctx, driver)
 			if err != nil {
 				errs = append(errs, fmt.Errorf("failed to get volume plugin for %q: %w", driver, err))
 				continue
@@ -479,7 +479,7 @@ func detachActorVolumes(ctx context.Context, registry VolumePluginRegistry, acto
 		}
 		volID := vol.csi.GetVolumeId()
 		slog.InfoContext(ctx, "Detaching volume from node", slog.String("volume_id", volID), slog.String("node", node))
-		plugin, release, err := registry.GetPlugin(ctx, vol.csi.GetDriverName())
+		plugin, _, release, err := registry.GetPlugin(ctx, vol.csi.GetDriverName())
 		if err != nil {
 			errs = append(errs, fmt.Errorf("failed to get volume plugin for %q: %w", vol.csi.GetDriverName(), err))
 			continue

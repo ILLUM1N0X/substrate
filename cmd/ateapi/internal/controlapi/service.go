@@ -59,9 +59,11 @@ type RPCService struct {
 var _ ateapi.ControlServer = (*RPCService)(nil)
 
 // VolumePluginRegistry defines the interface for dynamic CSI plugin resolution.
-// Callers must invoke the returned release function when finished with the plugin.
+// GetPlugin also returns the driver's CsiDriver, which is nil for a static
+// plugin. Callers must invoke the returned release function when finished with
+// the plugin.
 type VolumePluginRegistry interface {
-	GetPlugin(ctx context.Context, name string) (volume.VolumePluginControlPlane, func(), error)
+	GetPlugin(ctx context.Context, name string) (volume.VolumePluginControlPlane, *ateapi.CsiDriver, func(), error)
 }
 
 // NewRPCService creates an instance of the ControlServer service. This is what

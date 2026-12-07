@@ -126,13 +126,13 @@ func (w *ActorWorkflow) ResumeActor(ctx context.Context, actorRef resources.Acto
 		return nil, false, err
 	}
 	actor = assigned
-	volumePublishContexts, err := w.ensureVolumesAttached(leaseCtx, actor, volumes, worker, actorTemplate)
+	attached, err := w.ensureVolumesAttached(leaseCtx, actor, volumes, worker, actorTemplate)
 	if err != nil {
 		return nil, false, err
 	}
 	var workerEpoch int64
 	var activationUID string
-	if tele, workerEpoch, activationUID, err = w.ensureAteletRestored(leaseCtx, actorRef, actor, actorTemplate, volumes, volumePublishContexts); err != nil {
+	if tele, workerEpoch, activationUID, err = w.ensureAteletRestored(leaseCtx, actorRef, actor, actorTemplate, volumes, attached); err != nil {
 		return nil, false, err
 	}
 	var running *ateapi.Actor
@@ -705,12 +705,12 @@ func canRelaxRuntime(actor *ateapi.Actor, snap *ateapi.Snapshot, required *ateap
 }
 
 // ensureVolumesAttached attaches the actor's mounted external volumes to the
-// assigned worker's node and returns each driver's attachment metadata by
-// volume name, for the Restore call that follows. Every volume must be
+// assigned worker's node and returns each driver's attachment metadata and
+// group policy by volume name, for the Restore call that follows. Every volume must be
 // provisioned; otherwise nothing is attached.
 // Attachment is idempotent, so a re-entered workflow safely runs it again.
 // TODO replace re-execution with a proper check on the volumes' attach state.
-func (w *ActorWorkflow) ensureVolumesAttached(ctx context.Context, actor *ateapi.Actor, volumes []actorVolume, worker *ateapi.Worker, actorTemplate *ateapi.ActorTemplate) (_ map[string]map[string]string, err error) {
+func (w *ActorWorkflow) ensureVolumesAttached(ctx context.Context, actor *ateapi.Actor, volumes []actorVolume, worker *ateapi.Worker, actorTemplate *ateapi.ActorTemplate) (_ map[string]attachedVolume, err error) {
 	ctx, done := stepSpan(ctx, "AttachVolumes")
 	defer func() { err = done(err) }()
 
@@ -729,10 +729,10 @@ func (w *ActorWorkflow) ensureVolumesAttached(ctx context.Context, actor *ateapi
 	if err := checkVolumesAttachable(volumes); err != nil {
 		return nil, err
 	}
-	volumePublishContexts := make(map[string]map[string]string)
+	attached := make(map[string]attachedVolume)
 	for _, vol := range volumes {
 		slog.InfoContext(ctx, "Attaching volume to node", slog.String("volume_id", vol.csi.GetVolumeId()), slog.String("node", node))
-		plugin, release, err := w.pluginRegistry.GetPlugin(ctx, vol.csi.GetDriverName())
+		plugin, driver, release, err := w.pluginRegistry.GetPlugin(ctx, vol.csi.GetDriverName())
 		if err != nil {
 			return nil, fmt.Errorf("failed to get volume plugin for %q: %w", vol.csi.GetDriverName(), err)
 		}
@@ -744,11 +744,12 @@ func (w *ActorWorkflow) ensureVolumesAttached(ctx context.Context, actor *ateapi
 		if err != nil {
 			return nil, fmt.Errorf("failed to attach volume %q to node %q: %w", vol.csi.GetVolumeId(), node, err)
 		}
-		if len(resp.PublishContext) > 0 {
-			volumePublishContexts[vol.name] = resp.PublishContext
+		attached[vol.name] = attachedVolume{
+			publishContext: resp.PublishContext,
+			groupPolicy:    toAteletVolumeGroupPolicy(driver),
 		}
 	}
-	return volumePublishContexts, nil
+	return attached, nil
 }
 
 // checkVolumesAttachable returns FailedPrecondition unless every volume is
@@ -766,7 +767,7 @@ func checkVolumesAttachable(volumes []actorVolume) error {
 // restoring snapshotToResume, or cold-booting from the template spec when the
 // actor has no snapshot. Each call starts a new activation, including when a
 // workflow re-enters after losing the previous call's response.
-func (w *ActorWorkflow) ensureAteletRestored(ctx context.Context, actorRef resources.ActorRef, actor *ateapi.Actor, actorTemplate *ateapi.ActorTemplate, volumes []actorVolume, volumePublishContexts map[string]map[string]string) (tele restoreTelemetry, workerEpoch int64, activationUID string, err error) {
+func (w *ActorWorkflow) ensureAteletRestored(ctx context.Context, actorRef resources.ActorRef, actor *ateapi.Actor, actorTemplate *ateapi.ActorTemplate, volumes []actorVolume, attached map[string]attachedVolume) (tele restoreTelemetry, workerEpoch int64, activationUID string, err error) {
 	ctx, done := stepSpan(ctx, "CallAteletRestore")
 	defer func() { err = done(err) }()
 
@@ -782,7 +783,7 @@ func (w *ActorWorkflow) ensureAteletRestored(ctx context.Context, actorRef resou
 	}
 	client := ateletpb.NewAteletClient(ateletConn)
 
-	workloadSpec, err := workloadSpecFromActorTemplate(actorTemplate, volumes, volumePublishContexts)
+	workloadSpec, err := workloadSpecFromActorTemplate(actorTemplate, volumes, attached)
 	if err != nil {
 		return tele, 0, "", err
 	}

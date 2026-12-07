@@ -694,14 +694,16 @@ func TestDeleteActorVolumes(t *testing.T) {
 
 type mockPluginRegistry struct {
 	plugins map[string]volume.VolumePluginControlPlane
+	// drivers is the CsiDriver returned for each plugin, nil if absent.
+	drivers map[string]*ateapi.CsiDriver
 }
 
-func (m *mockPluginRegistry) GetPlugin(ctx context.Context, name string) (volume.VolumePluginControlPlane, func(), error) {
+func (m *mockPluginRegistry) GetPlugin(ctx context.Context, name string) (volume.VolumePluginControlPlane, *ateapi.CsiDriver, func(), error) {
 	p, ok := m.plugins[name]
 	if !ok {
-		return nil, nil, fmt.Errorf("plugin %q not found in mock registry", name)
+		return nil, nil, nil, fmt.Errorf("plugin %q not found in mock registry", name)
 	}
-	return p, func() {}, nil
+	return p, m.drivers[name], func() {}, nil
 }
 
 type detachCall struct {

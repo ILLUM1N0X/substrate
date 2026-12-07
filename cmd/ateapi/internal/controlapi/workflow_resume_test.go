@@ -2100,8 +2100,8 @@ func (p *publishContextVolumePlugin) AttachVolume(ctx context.Context, req volum
 	return volume.AttachVolumeResponse{PublishContext: p.publishContext}, nil
 }
 
-// The attach step hands the publish context to the Restore call in memory and
-// leaves the stored actor untouched.
+// The attach step hands the publish context and the driver's group policy to
+// the Restore call in memory and leaves the stored actor untouched.
 func TestEnsureVolumesAttached_ReturnsPublishContext(t *testing.T) {
 	ctx := context.Background()
 	persistence := newTestPersistence(t)
@@ -2125,9 +2125,10 @@ func TestEnsureVolumesAttached_ReturnsPublishContext(t *testing.T) {
 	w := &ActorWorkflow{
 		gates: preview.NewForTest(t, "ExternalVolumes"),
 		store: persistence,
-		pluginRegistry: &mockPluginRegistry{plugins: map[string]volume.VolumePluginControlPlane{
-			"mock": plugin,
-		}},
+		pluginRegistry: &mockPluginRegistry{
+			plugins: map[string]volume.VolumePluginControlPlane{"mock": plugin},
+			drivers: map[string]*ateapi.CsiDriver{"mock": {VolumeGroupPolicy: ateapi.CsiDriverVolumeGroupPolicy_CSI_DRIVER_VOLUME_GROUP_POLICY_NONE}},
+		},
 	}
 	worker := &ateapi.Worker{NodeName: "node-1"}
 	tmpl := &ateapi.ActorTemplate{
@@ -2145,9 +2146,12 @@ func TestEnsureVolumesAttached_ReturnsPublishContext(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ensureVolumesAttached: %v", err)
 	}
-	want := map[string]map[string]string{"mounted": {"devicePath": "/dev/xvdba"}}
-	if diff := cmp.Diff(want, got); diff != "" {
-		t.Errorf("publish contexts mismatch (-want +got):\n%s", diff)
+	want := map[string]attachedVolume{"mounted": {
+		publishContext: map[string]string{"devicePath": "/dev/xvdba"},
+		groupPolicy:    ateletpb.VolumeGroupPolicy_VOLUME_GROUP_POLICY_NONE,
+	}}
+	if diff := cmp.Diff(want, got, cmp.AllowUnexported(attachedVolume{})); diff != "" {
+		t.Errorf("attached volumes mismatch (-want +got):\n%s", diff)
 	}
 	wantCalls := []volume.AttachVolumeRequest{{VolumeID: "storage-mounted", Node: "node-1"}}
 	if diff := cmp.Diff(wantCalls, plugin.attachCalls); diff != "" {

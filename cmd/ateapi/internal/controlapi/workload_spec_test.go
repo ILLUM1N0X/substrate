@@ -415,16 +415,22 @@ func TestAppendExternalVolumes(t *testing.T) {
 	}}
 
 	for _, tt := range []struct {
-		name                  string
-		mountOptions          []string
-		volumePublishContexts map[string]map[string]string
-		wantPublishCtx        map[string]string
-		wantMountOptions      []string
+		name             string
+		mountOptions     []string
+		attached         map[string]attachedVolume
+		wantPublishCtx   map[string]string
+		wantMountOptions []string
+		wantGroupPolicy  ateletpb.VolumeGroupPolicy
 	}{
 		{
-			name:                  "with attachment metadata",
-			volumePublishContexts: map[string]map[string]string{"vol-1": {"devicePath": "/dev/xvdba"}},
-			wantPublishCtx:        map[string]string{"devicePath": "/dev/xvdba"},
+			name:           "with attachment metadata",
+			attached:       map[string]attachedVolume{"vol-1": {publishContext: map[string]string{"devicePath": "/dev/xvdba"}}},
+			wantPublishCtx: map[string]string{"devicePath": "/dev/xvdba"},
+		},
+		{
+			name:            "with group policy",
+			attached:        map[string]attachedVolume{"vol-1": {groupPolicy: ateletpb.VolumeGroupPolicy_VOLUME_GROUP_POLICY_NONE}},
+			wantGroupPolicy: ateletpb.VolumeGroupPolicy_VOLUME_GROUP_POLICY_NONE,
 		},
 		{
 			name: "without attachment metadata",
@@ -442,7 +448,7 @@ func TestAppendExternalVolumes(t *testing.T) {
 			}}
 			testVols[0].csi.MountOptions = tt.mountOptions
 			workloadSpec := &ateletpb.WorkloadSpec{}
-			if err := appendExternalVolumes(workloadSpec, template, testVols, tt.volumePublishContexts); err != nil {
+			if err := appendExternalVolumes(workloadSpec, template, testVols, tt.attached); err != nil {
 				t.Fatalf("appendExternalVolumes unexpected error: %v", err)
 			}
 
@@ -451,11 +457,12 @@ func TestAppendExternalVolumes(t *testing.T) {
 					{
 						Name: "vol-1",
 						External: &ateletpb.ExternalVolumeSource{
-							StorageVolumeId: "vol-gce-pd-123",
-							DriverName:      "pd-standard",
-							VolumeContext:   map[string]string{"foo": "bar"},
-							PublishContext:  tt.wantPublishCtx,
-							MountOptions:    tt.wantMountOptions,
+							StorageVolumeId:   "vol-gce-pd-123",
+							DriverName:        "pd-standard",
+							VolumeContext:     map[string]string{"foo": "bar"},
+							PublishContext:    tt.wantPublishCtx,
+							MountOptions:      tt.wantMountOptions,
+							VolumeGroupPolicy: tt.wantGroupPolicy,
 						},
 					},
 				},

@@ -30,6 +30,7 @@ import (
 	"go.ate.dev/substrate/internal/proto/ateletpb"
 	"go.ate.dev/substrate/internal/proto/ateworkerpb"
 	"go.ate.dev/substrate/internal/volume"
+	"google.golang.org/protobuf/proto"
 )
 
 type mountCall struct {
@@ -273,24 +274,37 @@ func TestMountExternalVolumes(t *testing.T) {
 		}
 	})
 
-	t.Run("mounts the volume when setting the group fails", func(t *testing.T) {
+	t.Run("setting the group fails", func(t *testing.T) {
 		if os.Geteuid() == 0 {
 			t.Skip("root may set any group, so chgrp can't be made to fail")
 		}
-		useTempNodeDirs(t)
-		fake := &fakeWorkerPlugin{}
-		s := &Atelet{
-			volumePlugins: map[string]volume.VolumePluginWorkerPlane{
-				"mock-driver": fake,
-			},
-		}
-		// A group the test user isn't in, so chgrp fails with EPERM.
-		groups := map[string]uint32{"vol-1": math.MaxInt32 - 1}
-		if err := s.mountExternalVolumes(ctx, actorUID, []*ateletpb.Volume{extVol1}, groups); err != nil {
-			t.Fatalf("mountExternalVolumes failed unexpectedly: %v", err)
-		}
-		if len(fake.mountCalls) != 1 {
-			t.Errorf("mountCalls = %d, want 1", len(fake.mountCalls))
+		for _, tc := range []struct {
+			policy  ateletpb.VolumeGroupPolicy
+			wantErr bool
+		}{
+			// An older ate-api-server sends no policy, so atelet only warns.
+			{ateletpb.VolumeGroupPolicy_VOLUME_GROUP_POLICY_UNSPECIFIED, false},
+			{ateletpb.VolumeGroupPolicy_VOLUME_GROUP_POLICY_SET, true},
+		} {
+			t.Run(tc.policy.String(), func(t *testing.T) {
+				useTempNodeDirs(t)
+				fake := &fakeWorkerPlugin{}
+				s := &Atelet{
+					volumePlugins: map[string]volume.VolumePluginWorkerPlane{
+						"mock-driver": fake,
+					},
+				}
+				vol := proto.CloneOf(extVol1)
+				vol.External.VolumeGroupPolicy = tc.policy
+				// A group the test user isn't in, so chgrp fails with EPERM.
+				groups := map[string]uint32{"vol-1": math.MaxInt32 - 1}
+				if err := s.mountExternalVolumes(ctx, actorUID, []*ateletpb.Volume{vol}, groups); (err != nil) != tc.wantErr {
+					t.Fatalf("mountExternalVolumes() error = %v, want error %t", err, tc.wantErr)
+				}
+				if len(fake.mountCalls) != 1 {
+					t.Errorf("mountCalls = %d, want 1", len(fake.mountCalls))
+				}
+			})
 		}
 	})
 
@@ -622,6 +636,7 @@ func TestExternalVolumeGroups(t *testing.T) {
 	volumes := []*ateletpb.Volume{
 		{Name: "data", External: &ateletpb.ExternalVolumeSource{StorageVolumeId: "vol-1"}},
 		{Name: "scratch", DurableDir: &ateletpb.DurableDirVolumeSource{}},
+		{Name: "fuse", External: &ateletpb.ExternalVolumeSource{StorageVolumeId: "vol-2", VolumeGroupPolicy: ateletpb.VolumeGroupPolicy_VOLUME_GROUP_POLICY_NONE}},
 	}
 	type ctr struct {
 		name   string
@@ -661,6 +676,11 @@ func TestExternalVolumeGroups(t *testing.T) {
 		{
 			name: "durable dir and unmounted volume left out",
 			ctrs: []ctr{{"a", user(1000, 500), []string{"scratch"}}, {"b", user(2001, 600), nil}},
+			want: map[string]uint32{},
+		},
+		{
+			name: "volume under VOLUME_GROUP_POLICY_NONE left out, even with different groups",
+			ctrs: []ctr{{"a", user(1000, 500), []string{"fuse"}}, {"b", user(2001, 600), []string{"fuse"}}},
 			want: map[string]uint32{},
 		},
 		{

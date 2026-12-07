@@ -23,3 +23,4 @@ controllerEndpoint:
   port: 50052
 tls:
   serverName: csi-nfs-controller.kube-system.svc
+volumeGroupPolicy: CSI_DRIVER_VOLUME_GROUP_POLICY_SET

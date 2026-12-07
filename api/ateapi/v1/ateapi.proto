@@ -2078,6 +2078,31 @@ message CsiDriver {
   //
   // +k8s:optional
   CsiDriverTlsConfig tls = 4;
+
+  // volume_group_policy says whether atelet gives the driver's volumes the
+  // primary group of the non-root containers that mount them. Defaults to
+  // `CSI_DRIVER_VOLUME_GROUP_POLICY_SET` when unset.
+  //
+  // +k8s:required
+  // +k8s:minimum=1
+  // +k8s:maximum=2 # keep this in sync with the CsiDriverVolumeGroupPolicy enum
+  CsiDriverVolumeGroupPolicy volume_group_policy = 5;
+}
+
+// CsiDriverVolumeGroupPolicy says whether atelet sets the group of a CSI
+// driver's volumes for non-root containers.
+enum CsiDriverVolumeGroupPolicy {
+  CSI_DRIVER_VOLUME_GROUP_POLICY_UNSPECIFIED = 0;
+  // atelet passes the group to the driver as `volume_mount_group` if the
+  // driver supports `VOLUME_MOUNT_GROUP`, and otherwise sets it on the
+  // volume's top directory. A volume whose group can't be set fails the
+  // resume.
+  CSI_DRIVER_VOLUME_GROUP_POLICY_SET = 1;
+  // atelet leaves the group to the driver, for drivers whose filesystems
+  // refuse `chgrp`. Non-root containers of one actor may then have
+  // different primary groups.
+  CSI_DRIVER_VOLUME_GROUP_POLICY_NONE = 2;
+  // Keep this in sync with CsiDriver.volume_group_policy's maximum.
 }
 
 // CsiDriverEndpoint identifies the network address of a CSI Controller service.

@@ -107,7 +107,11 @@ func applyActorDefaults(*ateapi.Actor) {}
 
 func applyAtespaceDefaults(*ateapi.Atespace) {}
 
-func applyCSIDriverDefaults(*ateapi.CsiDriver) {}
+func applyCSIDriverDefaults(d *ateapi.CsiDriver) {
+	if d != nil && d.VolumeGroupPolicy == ateapi.CsiDriverVolumeGroupPolicy_CSI_DRIVER_VOLUME_GROUP_POLICY_UNSPECIFIED {
+		d.VolumeGroupPolicy = ateapi.CsiDriverVolumeGroupPolicy_CSI_DRIVER_VOLUME_GROUP_POLICY_SET
+	}
+}
 
 func applyEgressPolicyDefaults(p *ateapi.EgressPolicy) {
 	applyEgressRuleDefaults(p.GetRules())

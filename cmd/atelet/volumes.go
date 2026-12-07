@@ -37,8 +37,9 @@ import (
 // mountExternalVolumes mounts each external volume. groups maps a volume to
 // the primary group of the non-root containers that mount it, from
 // externalVolumeGroups. A driver that supports VOLUME_MOUNT_GROUP gets that
-// group at mount. Otherwise atelet sets it on the volume's top directory, and
-// logs a warning if that fails.
+// group at mount. Otherwise atelet sets it on the volume's top directory. If
+// that fails, the mount fails under VOLUME_GROUP_POLICY_SET, and atelet only
+// logs a warning when an older ate-api-server sent no policy.
 func (s *Atelet) mountExternalVolumes(ctx context.Context, actorUID string, volumes []*ateletpb.Volume, groups map[string]uint32) error {
 	for _, vol := range volumes {
 		// Given that external volumes has been in the codebase for a while and
@@ -75,9 +76,10 @@ func (s *Atelet) mountExternalVolumes(ctx context.Context, actorUID string, volu
 			return fmt.Errorf("failed to mount volume %q to %q: %w", ext.GetStorageVolumeId(), hostPath, err)
 		}
 		if setGroup {
-			// A failure doesn't fail the mount. Filesystems like root_squash NFS
-			// or FUSE refuse chgrp, and atelet has no other way to grant access.
 			if err := setVolumeGroup(ctx, hostPath, gid); err != nil {
+				if ext.GetVolumeGroupPolicy() == ateletpb.VolumeGroupPolicy_VOLUME_GROUP_POLICY_SET {
+					return fmt.Errorf("while setting the group of volume %q: %w", vol.GetName(), err)
+				}
 				slog.WarnContext(ctx, "Could not set the group of an external volume, so non-root containers may not be able to write to it",
 					slog.String("volume", vol.GetName()), slog.Any("error", err))
 			}
@@ -93,13 +95,13 @@ func (s *Atelet) mountExternalVolumes(ctx context.Context, actorUID string, volu
 const externalVolumeModeBits = os.ModeSetgid | 0o770
 
 // externalVolumeGroups maps each external volume that non-root containers
-// mount to their primary group. Volumes that only root containers mount are
-// left out. It fails if the non-root containers mounting a volume have
-// different primary groups.
+// mount to their primary group. Volumes that only root containers mount, and
+// volumes under VOLUME_GROUP_POLICY_NONE, are left out. It fails if the
+// non-root containers mounting a volume have different primary groups.
 func externalVolumeGroups(spec *ateletpb.WorkloadSpec, containerSpecs []*ateworkerpb.ContainerSpec) (map[string]uint32, error) {
 	external := make(map[string]bool)
 	for _, vol := range spec.GetVolumes() {
-		if vol.GetExternal() != nil {
+		if ext := vol.GetExternal(); ext != nil && ext.GetVolumeGroupPolicy() != ateletpb.VolumeGroupPolicy_VOLUME_GROUP_POLICY_NONE {
 			external[vol.GetName()] = true
 		}
 	}

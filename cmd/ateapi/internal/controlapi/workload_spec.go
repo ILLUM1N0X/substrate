@@ -36,7 +36,7 @@ func toAteletResources(r *ateapi.ResourceRequirements) *ateletpb.ResourceRequire
 
 // workloadSpecFromActorTemplate builds a WorkloadSpec from the template;
 // container env is copied verbatim.
-func workloadSpecFromActorTemplate(actorTemplate *ateapi.ActorTemplate, volumes []actorVolume, volumePublishContexts map[string]map[string]string) (*ateletpb.WorkloadSpec, error) {
+func workloadSpecFromActorTemplate(actorTemplate *ateapi.ActorTemplate, volumes []actorVolume, attached map[string]attachedVolume) (*ateletpb.WorkloadSpec, error) {
 	workloadSpec := &ateletpb.WorkloadSpec{}
 
 	// Convert volumes to atelet's representation.  ActorTemplate validation has
@@ -99,7 +99,7 @@ func workloadSpecFromActorTemplate(actorTemplate *ateapi.ActorTemplate, volumes 
 	// nested mount support in general.
 	// This function is called from several places, so we do NOT check the
 	// ExternalVolumes gate here.  Callers must check it, if appropriate.
-	if err := appendExternalVolumes(workloadSpec, actorTemplate, volumes, volumePublishContexts); err != nil {
+	if err := appendExternalVolumes(workloadSpec, actorTemplate, volumes, attached); err != nil {
 		return nil, err
 	}
 
@@ -135,11 +135,29 @@ func workloadSpecFromActorTemplate(actorTemplate *ateapi.ActorTemplate, volumes 
 // errVolumeNotProvisioned reports a mounted external volume with no CSI volume.
 var errVolumeNotProvisioned = errors.New("volume is not provisioned for the actor")
 
+// attachedVolume is what attaching a mounted volume for a resume returns.
+type attachedVolume struct {
+	// publishContext is the driver's attachment metadata for the node.
+	publishContext map[string]string
+	// groupPolicy is the volume_group_policy of the volume's CsiDriver.
+	groupPolicy ateletpb.VolumeGroupPolicy
+}
+
+// toAteletVolumeGroupPolicy returns the group policy atelet applies to a
+// driver's volumes. A driver with no CsiDriver, or a CsiDriver stored before
+// volume_group_policy existed, gets the default.
+func toAteletVolumeGroupPolicy(driver *ateapi.CsiDriver) ateletpb.VolumeGroupPolicy {
+	if driver.GetVolumeGroupPolicy() == ateapi.CsiDriverVolumeGroupPolicy_CSI_DRIVER_VOLUME_GROUP_POLICY_NONE {
+		return ateletpb.VolumeGroupPolicy_VOLUME_GROUP_POLICY_NONE
+	}
+	return ateletpb.VolumeGroupPolicy_VOLUME_GROUP_POLICY_SET
+}
+
 // appendExternalVolumes maps template external volumes to resolved actor volumes
 // and appends them to workloadSpec if they are referenced in container
-// volumeMounts. volumePublishContexts carries the attachment metadata of the current
-// resume by volume name; it is nil on paths that do not mount.
-func appendExternalVolumes(workloadSpec *ateletpb.WorkloadSpec, template *ateapi.ActorTemplate, volumes []actorVolume, volumePublishContexts map[string]map[string]string) error {
+// volumeMounts. attached carries what attaching each volume returned for the
+// current resume, by volume name. It is nil on paths that do not mount.
+func appendExternalVolumes(workloadSpec *ateletpb.WorkloadSpec, template *ateapi.ActorTemplate, volumes []actorVolume, attached map[string]attachedVolume) error {
 	if template == nil {
 		return nil
 	}
@@ -161,11 +179,12 @@ func appendExternalVolumes(workloadSpec *ateletpb.WorkloadSpec, template *ateapi
 			workloadSpec.Volumes = append(workloadSpec.Volumes, &ateletpb.Volume{
 				Name: vol.GetName(),
 				External: &ateletpb.ExternalVolumeSource{
-					StorageVolumeId: csi.GetVolumeId(),
-					DriverName:      csi.GetDriverName(),
-					VolumeContext:   csi.GetVolumeContext(),
-					PublishContext:  volumePublishContexts[vol.GetName()],
-					MountOptions:    csi.GetMountOptions(),
+					StorageVolumeId:   csi.GetVolumeId(),
+					DriverName:        csi.GetDriverName(),
+					VolumeContext:     csi.GetVolumeContext(),
+					PublishContext:    attached[vol.GetName()].publishContext,
+					MountOptions:      csi.GetMountOptions(),
+					VolumeGroupPolicy: attached[vol.GetName()].groupPolicy,
 				},
 			})
 		}

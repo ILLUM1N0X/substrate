@@ -209,16 +209,16 @@ func (s *RPCService) installCSIPlugin(driverName string, key csiPluginCacheKey, 
 	return dialed, next.acquire(), evicted, false, nil
 }
 
-func (s *RPCService) getPluginOnce(ctx context.Context, driverName string) (volume.VolumePluginControlPlane, func(), bool, error) {
+func (s *RPCService) getPluginOnce(ctx context.Context, driverName string) (volume.VolumePluginControlPlane, *ateapi.CsiDriver, func(), bool, error) {
 	if err := ctx.Err(); err != nil {
-		return nil, nil, false, err
+		return nil, nil, nil, false, err
 	}
 
 	// 1. Capture the cache generation before reading Postgres so we can detect
 	// concurrent updates, evictions, or Close() calls during the lookup.
 	startGen, err := s.snapshotCSIPluginGen()
 	if err != nil {
-		return nil, nil, false, err
+		return nil, nil, nil, false, err
 	}
 
 	// 2. Load the current CsiDriver configuration from Postgres. If the driver
@@ -226,27 +226,27 @@ func (s *RPCService) getPluginOnce(ctx context.Context, driverName string) (volu
 	cfg, evictOnErr, err := s.resolveCSIDriver(ctx, driverName)
 	if err != nil {
 		if !evictOnErr {
-			return nil, nil, false, err
+			return nil, nil, nil, false, err
 		}
 		evicted, retry, evictErr := s.evictCSIPlugin(driverName, startGen)
 		evicted.retire()
 		if evictErr != nil {
-			return nil, nil, false, evictErr
+			return nil, nil, nil, false, evictErr
 		}
-		return nil, nil, retry, err
+		return nil, nil, nil, retry, err
 	}
 
 	// 3. Reuse a cached plugin when its endpoint and TLS settings still match.
 	key := newCSIPluginCacheKey(cfg)
 	plugin, release, retry, err := s.lookupCSIPlugin(driverName, key, startGen)
 	if err != nil || retry || plugin != nil {
-		return plugin, release, retry, err
+		return plugin, cfg, release, retry, err
 	}
 
 	// 4. Dial a new CSI controller plugin outside the cache lock.
 	dialed, err := csi.NewCSIControllerPlugin(ctx, cfg, driverName)
 	if err != nil {
-		return nil, nil, false, err
+		return nil, nil, nil, false, err
 	}
 
 	// 5. Install the dialed plugin if the cache generation did not change while
@@ -256,19 +256,20 @@ func (s *RPCService) getPluginOnce(ctx context.Context, driverName string) (volu
 		_ = dialed.Close()
 	}
 	evicted.retire()
-	return plugin, release, retry, err
+	return plugin, cfg, release, retry, err
 }
 
 // GetPlugin retrieves a CSI volume plugin by driver name from the stored
-// CsiDriver in Postgres.
-func (s *RPCService) GetPlugin(ctx context.Context, driverName string) (volume.VolumePluginControlPlane, func(), error) {
+// CsiDriver in Postgres, and returns that CsiDriver. A static plugin has no
+// CsiDriver, so it returns nil.
+func (s *RPCService) GetPlugin(ctx context.Context, driverName string) (volume.VolumePluginControlPlane, *ateapi.CsiDriver, func(), error) {
 	if plugin, ok := s.staticVolumePlugins[driverName]; ok {
-		return plugin, noopRelease, nil
+		return plugin, nil, noopRelease, nil
 	}
 	for {
-		plugin, release, retry, err := s.getPluginOnce(ctx, driverName)
+		plugin, driver, release, retry, err := s.getPluginOnce(ctx, driverName)
 		if !retry {
-			return plugin, release, err
+			return plugin, driver, release, err
 		}
 	}
 }

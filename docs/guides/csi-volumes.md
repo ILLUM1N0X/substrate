@@ -64,6 +64,7 @@ tls:
 | `controllerEndpoint.host` | `string` | **Required.** DNS name or IP address (IPv4 or IPv6 without a zone ID) of the CSI Controller service. |
 | `controllerEndpoint.port` | `int32` | **Required.** TCP port (`1`-`65535`) of the CSI Controller service. |
 | `tls` | `CsiDriverTlsConfig` | **Optional.** Enables pod-identity mTLS for connections to `controllerEndpoint`. Omit to connect in plaintext. |
+| `volumeGroupPolicy` | `CsiDriverVolumeGroupPolicy` | **Optional.** Whether atelet gives the driver's volumes the group of the non-root containers that mount them: `CSI_DRIVER_VOLUME_GROUP_POLICY_SET` (the default) or `CSI_DRIVER_VOLUME_GROUP_POLICY_NONE`. See [Non-root containers](#non-root-containers). |
 
 #### TLS / mTLS Configuration (`tls`)
 
@@ -119,9 +120,11 @@ volumeMounts:
 Containers run as their image's `USER`. When non-root containers mount an external volume, atelet gives the volume their primary group on every `Run` and `Restore`:
 
 * A driver that reports the CSI `VOLUME_MOUNT_GROUP` node capability gets the group as `volume_mount_group` and applies it itself.
-* For other drivers, atelet sets the volume's top directory to that group and, as Kubernetes `fsGroup` does, adds owner and group read, write and execute plus setgid. The others bits stay as the driver created them, so a `755` directory becomes `2775` and a `750` one becomes `2770`. Setgid makes new files and directories inherit the group. Only the top directory changes, and the owner stays as the driver created it. atelet does this as root on the node, so NFS exports must allow it (`no_root_squash`), which gVisor already needs to create files. This is best effort. If it fails, for example on a FUSE driver or a `root_squash` export, atelet logs a warning in its own log and mounts the volume as it is, and the storage admin must grant the containers access.
+* For other drivers, atelet sets the volume's top directory to that group and, as Kubernetes `fsGroup` does, adds owner and group read, write and execute plus setgid. The others bits stay as the driver created them, so a `755` directory becomes `2775` and a `750` one becomes `2770`. Setgid makes new files and directories inherit the group. Only the top directory changes, and the owner stays as the driver created it. atelet does this as root on the node, so NFS exports must allow it (`no_root_squash`), which gVisor already needs to create files. If it fails, the resume fails and the actor moves to `ACTOR_STATE_CRASHED`.
 
 Non-root containers of one actor that mount the same volume must share a primary group, for example with `USER 1000:500` in each image. Otherwise the resume fails with an error naming the volume, the containers and their groups, and the actor moves to `ACTOR_STATE_CRASHED`. Volumes that only root containers mount are left alone.
+
+Some filesystems refuse to change the group, for example FUSE drivers without `VOLUME_MOUNT_GROUP`. Set `volumeGroupPolicy: CSI_DRIVER_VOLUME_GROUP_POLICY_NONE` on their `CsiDriver`, and atelet leaves the group to the driver. The storage admin must then grant the containers access, and containers with different primary groups may mount the same volume.
 
 New files get the process's umask, `022` by default, so other users in the group can't modify them. Images whose users must modify each other's files set `umask 002` in their entrypoint.
 
@@ -165,6 +168,12 @@ So when you upgrade from 1.0 with the `ExternalVolumes` preview gate on:
    finished rolling (step 4a of the [upgrade runbook](upgrade.md)). Until
    then a request can reach a replica of either release.
 3. Before a rollback to 1.0, delete the actors with external volumes again.
+
+Release 1.0 did not set the group of external volumes. If a driver's
+filesystem refuses to change the group, set its `volumeGroupPolicy` to
+`CSI_DRIVER_VOLUME_GROUP_POLICY_NONE` after the upgrade and before resuming
+actors whose non-root containers mount its volumes. Otherwise those resumes
+fail (see [Non-root containers](#non-root-containers)).
 
 ---
 
